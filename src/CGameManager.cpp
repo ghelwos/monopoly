@@ -14,9 +14,13 @@ void CGameManager::printBoard() {
     int bottom_left = n / 4;
     int top_right = 3 * n / 4 + 1;
 
-    for (int i = 0 ; i < TILE_SPRITE_SIZE ; i++) {
-        for (int j = top_left ; j < top_right; j++) {
+    for (int i = 0; i < TILE_SPRITE_SIZE; i++) {
+        for (int j = top_left; j < top_right; j++) {
+
+            std::array<int, 3> rgb_triplet = _board[j]->return_rgb();
+            std::cout << "\033[38;2;" << rgb_triplet[0] << ";" << rgb_triplet[1] << ";" << rgb_triplet[2] << "m";
             std::cout << _board[j]->return_line_from_sprite(i);
+            std::cout << "\033[0m";
         }
         std::cout << std::endl;
     }
@@ -27,24 +31,40 @@ void CGameManager::printBoard() {
     int right_value = top_right;
 
     int space_number = (n / 4 - 1) * TILE_SPRITE_SIZE;
+
     while (left_value > bottom_left) {
-        for (int i = 0 ; i < TILE_SPRITE_SIZE ; i++) {
+        for (int i = 0; i < TILE_SPRITE_SIZE; i++) {
+
+            std::array<int, 3> rgb_triplet = _board[left_value]->return_rgb();
+            std::cout << "\033[38;2;" << rgb_triplet[0] << ";" << rgb_triplet[1] << ";" << rgb_triplet[2] << "m";
             std::cout << _board[left_value]->return_line_from_sprite(i);
-            for (int j = 0 ; j < space_number ; j++) {
+            std::cout << "\033[0m";
+
+            for (int j = 0; j < space_number; j++) {
                 std::cout << " ";
             }
+
+            rgb_triplet = _board[right_value]->return_rgb();
+            std::cout << "\033[38;2;" << rgb_triplet[0] << ";" << rgb_triplet[1] << ";" << rgb_triplet[2] << "m";
             std::cout << _board[right_value]->return_line_from_sprite(i);
+            std::cout << "\033[0m";
             std::cout << std::endl;
         }
+
         left_value--;
         right_value++;
     }
 
     // Last line
-    
-    for (int i = 0 ; i < TILE_SPRITE_SIZE ; i++) {
-        for (int j = bottom_left ; j >= 0; j--) {
+
+    for (int i = 0; i < TILE_SPRITE_SIZE; i++) {
+        for (int j = bottom_left; j >= 0; j--) {
+
+            std::array<int, 3> rgb_triplet = _board[j]->return_rgb();
+            std::cout << "\033[38;2;" << rgb_triplet[0] << ";" << rgb_triplet[1] << ";" << rgb_triplet[2] << "m";
             std::cout << _board[j]->return_line_from_sprite(i);
+            std::cout << "\033[0m";
+
         }
         std::cout << std::endl;
     }
