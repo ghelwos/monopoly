@@ -4,5 +4,5 @@ CAvenue::CAvenue(const std::string& name, int initial_cost, std::array<int, 6> r
       _house_cost = house_cost;
       _house_count = 0;
       _rent_values = rent_values;
-      _color_group = color_group;
+      _colour = color_group;
 }
