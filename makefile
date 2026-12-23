@@ -28,4 +28,8 @@ $(OBJ_DIR)/%.o: $(SRC_DIR)/%.cpp $(wildcard $(HEAD_DIR)/*.h) $(wildcard $(HEAD_D
 clean:
 	rm -rf $(BIN_DIR)/* $(OBJ_DIR)/*
 
-.PHONY: all clean
+run: $(EXEC)
+	./$(EXEC) res/monopoly.csv
+
+.PHONY: all clean run
+
