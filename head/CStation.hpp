@@ -11,5 +11,4 @@ private:
 public:
     CStation(const std::string& name, int initial_cost, std::array<int, 4> rent_values, int mortgage_value);
     void buy(int player_id);
-    ~CStation() override;
 };

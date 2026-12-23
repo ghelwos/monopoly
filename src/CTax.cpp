@@ -8,5 +8,3 @@ CTax::CTax(int tax_amount) {
     _sprite[3]= "|   |";
     _sprite[4]= "-----";
 }
-
-CTax::~CTax() = default;
