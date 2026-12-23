@@ -2,7 +2,7 @@
 #include "CTile.hpp"
 
 class CBuyableTile : public CTile {
-private:
+protected:
     int _initial_cost;
     int _mortgage_value;
     bool _is_mortgaged;
