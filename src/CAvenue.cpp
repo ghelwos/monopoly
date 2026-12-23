@@ -5,9 +5,4 @@ CAvenue::CAvenue(const std::string& name, int initial_cost, std::array<int, 6> r
       _house_count = 0;
       _rent_values = rent_values;
       _color_group = color_group;
-      _sprite[0]= "-----";
-      _sprite[1]= "|   |";
-      _sprite[2]= "|   |";
-      _sprite[3]= "|   |";
-      _sprite[4]= "-----";
 }
