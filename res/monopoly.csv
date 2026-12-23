@@ -8,7 +8,7 @@ rue;Rue de Vaugirard;100;6;30;90;270;400;550;50;50;#AAE0FA
 chance;;;;;;;;;;;
 rue;Rue de Courcelles;100;6;30;90;270;400;550;50;50;#AAE0FA
 rue;Avenue de la République;120;8;40;100;300;450;600;60;50;#AAE0FA
-prison;;;;;;;;;;;
+prison;50;;;;;;;;;;
 rue;Boulevard de la Villette;140;10;50;150;450;625;750;70;100;#D93A96
 compagnie;Compagnie de distribution d'électricité;150;4;10;75;;;;;;
 rue;Avenue de Neuilly;140;10;50;150;450;625;750;70;100;#D93A96
