@@ -1,3 +1,4 @@
+#pragma once
 #include <string>
 
 class CTile {
@@ -6,5 +7,5 @@ private:;
     int _owner_id; // -1 if no owner
 
 public:
-    virtual ~CTile() = 0;
+    virtual ~CTile() = default;
 };
