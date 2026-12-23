@@ -1,8 +1,7 @@
 #include <string>
 
 class CTile {
-private:
-    int _price;
+private:;
     std::string _name;
     int _owner_id; // -1 if no owner
 

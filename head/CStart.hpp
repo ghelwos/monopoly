@@ -1,0 +1,10 @@
+#pragma once
+#include "CTile.hpp"
+
+class CStart : public CTile {
+private:
+    int _salary; // salary received when passing through the start tile
+public:
+    void give_salary(int player_id);
+    CStart();
+};
