@@ -4,5 +4,4 @@
 class CFreeParking : public CTile {
 public:
     CFreeParking();
-    ~CFreeParking() override;
 };
