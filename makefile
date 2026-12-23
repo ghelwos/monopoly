@@ -6,7 +6,7 @@ BIN_DIR := bin
 OBJ_DIR := obj
 
 CXX := g++
-CXXFLAGS := -std=c++17 -Wall -Wextra -O2
+CXXFLAGS := -std=c++17 -Wall -Wextra -O2 -Wno-unused-variable
 CPPFLAGS := -I$(HEAD_DIR)
 
 SRCS := $(wildcard $(SRC_DIR)/*.cpp)
