@@ -1,3 +1,6 @@
 #include "CPrison.hpp"
 
-CPrison::CPrison() : _prison_fee(50) {}
+CPrison::CPrison(int prison_fee) {
+    _prison_fee = prison_fee;
+    _remaining_turns_in_prison = std::vector<int>(6, -1);
+}

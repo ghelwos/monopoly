@@ -1,5 +1,6 @@
 #pragma once
 #include <string>
+#include <array>
 
 class CTile {
 private:;

@@ -9,16 +9,29 @@
 #include "CAvenue.hpp"
 #include "CFreeParking.hpp"
 #include "CCompany.hpp"
+#include "CGameManager.hpp"
+#include "CPlayer.hpp"
 #include <string>
 #include <vector>
 #include <array>
 #include <fstream>
 #include <sstream>
+#include <iostream>
+#define BASE_MONEY 1500
+
+#ifdef _WIN32
+#include <windows.h>
+#endif
 
 int main(int argc, char *argv[])
 {
     argc--;
     argv++;
+
+    // Changes the console output code page to UTF-8 on Windows to support special characters
+    #ifdef _WIN32
+    SetConsoleOutputCP(CP_UTF8);
+    #endif
 
     // Reading configuration file
     std::string config_file = argv[0];
@@ -73,7 +86,7 @@ int main(int argc, char *argv[])
             board.push_back(std::shared_ptr<CTile>(chance_tile));
         }
         if (row[0] == "prison") {
-            CPrison* prison_tile = new CPrison();
+            CPrison* prison_tile = new CPrison(std::stoi(row[1]));
             board.push_back(std::shared_ptr<CTile>(prison_tile));
         }
         if (row[0] == "parc gratuit") {
@@ -90,4 +103,25 @@ int main(int argc, char *argv[])
             board.push_back(std::shared_ptr<CTile>(go_to_prison_tile));
         }
     }
+
+    std::cout << "Plateau initialisé." << std::endl;
+    
+    // Initializing players
+    std::cout << "Combien de joueurs ? (2-6)" << std::endl;
+    int num_players;
+    std::cin >> num_players;
+
+    std::vector<CPlayer> players;
+    for (int i = 0; i < num_players; i++) {
+        std::cout << "Nom du joueur " << i << " : ";
+        std::string player_name;
+        std::cin >> player_name;
+        CPlayer player(player_name, BASE_MONEY, i);
+        players.push_back(player);
+    }
+
+    // Initializing game manager
+    CGameManager game_manager(players, board);
+
+    game_manager.printBoard();
 }

@@ -1,7 +1,5 @@
 #pragma once
 #include "CBuyableTile.hpp"
-#include <array>
-#include <string>
 
 class CAvenue : public CBuyableTile {
     int _house_cost;
