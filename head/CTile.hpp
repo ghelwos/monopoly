@@ -1,6 +1,7 @@
 #pragma once
 #include <string>
 #include <array>
+#include <iostream>
 #define TILE_SPRITE_SIZE 5
 
 class CTile {
@@ -13,4 +14,6 @@ protected:
 public:
     std::string return_line_from_sprite(int id);
     std::array<int, 3> return_rgb();
+    virtual void play(int player_id) = 0;
+    std::ostream& operator<<(std::ostream& out);
 };

@@ -11,3 +11,8 @@ std::array<int, 3> CTile::return_rgb() {
     res[2] = std::stoi(_colour.substr(5, 2), nullptr, 16);
     return res;
 }
+
+std::ostream& CTile::operator<<(std::ostream& out) {
+    out << _name;
+    return out;
+}
