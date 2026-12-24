@@ -5,6 +5,7 @@
 CGameManager::CGameManager(const std::vector<CPlayer>& players, const std::vector<std::shared_ptr<CTile>>& board) {  
     _players = players;
     _board = board;
+    _remainingPlayers.assign(_players.size(), 1);
 }
 
 void CGameManager::printBoard() {
@@ -68,4 +69,18 @@ void CGameManager::printBoard() {
         }
         std::cout << std::endl;
     }
+}
+
+void CGameManager::eliminatePlayer(int player_id) {
+    _remainingPlayers[player_id] = 0;
+}
+
+bool CGameManager::isOneRemaining() {
+    int players_left = 0;
+    for (int i = 0 ; i < _players.size() ; i++) {
+        if (_remainingPlayers[i] == 1) {
+            players_left++;
+        }
+    }
+    return(players_left < 2);
 }

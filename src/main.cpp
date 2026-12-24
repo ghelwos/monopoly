@@ -25,8 +25,10 @@
 
 int main(int argc, char *argv[])
 {
-    argc--;
-    argv++;
+    if (argc < 2) {
+        std::cerr << "Usage: monopoly <configuration.csv>" << std::endl;
+        return 1;
+    }
 
     // Changes the console output code page to UTF-8 on Windows to support special characters
     #ifdef _WIN32
@@ -34,11 +36,15 @@ int main(int argc, char *argv[])
     #endif
 
     // Reading configuration file
-    std::string config_file = argv[0];
+    std::string config_file = argv[1];
 
     std::vector<std::vector<std::string>> rows;
 
     std::ifstream file(config_file);
+    if (!file) {
+        std::cerr << "Impossible d'ouvrir le fichier : " << config_file << std::endl;
+        return 1;
+    }
     std::string line;
 
     bool first_line = true;
@@ -124,4 +130,6 @@ int main(int argc, char *argv[])
     CGameManager game_manager(players, board);
 
     game_manager.printBoard();
+
+    // Start of the main loop
 }

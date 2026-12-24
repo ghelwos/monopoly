@@ -14,6 +14,5 @@ protected:
 public:
     std::string return_line_from_sprite(int id);
     std::array<int, 3> return_rgb();
-    virtual void play(int player_id) = 0;
     std::ostream& operator<<(std::ostream& out);
 };

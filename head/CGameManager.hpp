@@ -8,8 +8,10 @@ class CGameManager {
 private:
     std::vector<CPlayer> _players;
     std::vector<std::shared_ptr<CTile>> _board;
+    std::vector<int> _remainingPlayers; // Vector _players sized, contains 1 if indexed player is still remaining, 0 if not
 public:
     CGameManager(const std::vector<CPlayer>& players, const std::vector<std::shared_ptr<CTile>>& board);
     void printBoard();
-    void startGame();
+    void eliminatePlayer(int playerId);
+    bool isOneRemaining();
 };
