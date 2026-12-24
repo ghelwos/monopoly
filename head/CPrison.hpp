@@ -11,4 +11,5 @@ public:
     void reset_remaining_turns(int player_id);
     void decrement_remaining_turns(int player_id);
     void start_turn_in_prison(int player_id);
+    void play(int playerId) override;
 };
