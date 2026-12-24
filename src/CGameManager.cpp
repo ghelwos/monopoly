@@ -75,12 +75,12 @@ void CGameManager::eliminatePlayer(int player_id) {
     _remainingPlayers[player_id] = 0;
 }
 
-bool CGameManager::isOneRemaining() {
+int CGameManager::howManyRemain() {
     int players_left = 0;
     for (int i = 0 ; i < _players.size() ; i++) {
         if (_remainingPlayers[i] == 1) {
             players_left++;
         }
     }
-    return(players_left < 2);
+    return players_left;
 }

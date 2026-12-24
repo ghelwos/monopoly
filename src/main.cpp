@@ -36,13 +36,13 @@ int main(int argc, char *argv[])
     #endif
 
     // Reading configuration file
-    std::string config_file = argv[1];
+    std::string path = argv[1];
 
     std::vector<std::vector<std::string>> rows;
 
-    std::ifstream file(config_file);
+    std::ifstream file(path);
     if (!file) {
-        std::cerr << "Impossible d'ouvrir le fichier : " << config_file << std::endl;
+        std::cerr << "Impossible d'ouvrir le fichier : " << path << std::endl;
         return 1;
     }
     std::string line;
@@ -132,4 +132,15 @@ int main(int argc, char *argv[])
     game_manager.printBoard();
 
     // Start of the main loop
+    int player_turn = 0;
+    while (game_manager.howManyRemain() != 1) {
+
+        // Next player plays
+        if (player_turn == game_manager.howManyRemain() - 1) {
+            player_turn = 0;
+        }
+        else {
+            player_turn++;
+        }
+    }
 }
