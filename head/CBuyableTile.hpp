@@ -11,6 +11,5 @@ public:
     void buy(int player_id);
     void mortgage();
     void unmortgage();
-    void play(int playerId) override;
     ~CBuyableTile();
 };

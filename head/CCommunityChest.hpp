@@ -4,5 +4,4 @@
 class CCommunityChest : public CTile {
 public:
     CCommunityChest();
-    void play(int playerId) override;
 };

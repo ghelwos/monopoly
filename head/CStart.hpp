@@ -7,5 +7,4 @@ private:
 public:
     void give_salary(int player_id);
     CStart(int salary = 200); // default salary is 200
-    void play(int playerId) override;
 };

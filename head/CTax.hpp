@@ -7,5 +7,4 @@ private:
 public:
     CTax(int tax_amount);
     void pay_tax(int player_id);
-    void play(int playerId) override;
 };
