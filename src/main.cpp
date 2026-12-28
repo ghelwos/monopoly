@@ -130,7 +130,6 @@ int main(int argc, char *argv[])
     CGameManager game_manager(players, board);
 
     // Start of the main loop
-    /*
     int player_turn = 0;
     while (game_manager.howManyRemain() != 1) {
         
@@ -143,19 +142,14 @@ int main(int argc, char *argv[])
             player_turn++;
         }
     }
-    */
+
 
     // DEBUG LOOP
+    /*
     std::vector<std::shared_ptr<CTile>> debug_board;
 
-    std::array<int, 6> rent_values = {10, 20, 30, 40, 50, 60};
-    CCompany *avenue_tile = new CCompany("compagnie A", 100, {20, 40}, 50);
-    debug_board.push_back(std::shared_ptr<CTile>(avenue_tile));
-
-    CFreeParking* fp_tile = new CFreeParking();
-    for (int i = 0 ; i < 5 ; i++) {
-        debug_board.push_back(std::shared_ptr<CTile>(fp_tile));
-    }
+    CTax *tile = new CTax(200);
+    debug_board.push_back(std::shared_ptr<CTile>(tile));
 
     std::vector<CPlayer> debug_players;
 
@@ -172,7 +166,6 @@ int main(int argc, char *argv[])
 
     int player_turn = 0;
     while(true) {
-        debug_gm.rollDicePlayer(player_turn);
         debug_gm.playTile(player_turn, 0);
         debug_gm.printPlayerMoney(player_turn);
 
@@ -185,4 +178,5 @@ int main(int argc, char *argv[])
 
         std::cout << std::endl;
     }
+    */
 }

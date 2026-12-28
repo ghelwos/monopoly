@@ -44,5 +44,6 @@ bool CStation::play(std::vector<CPlayer>& players, int player_id) {
         std::cout << "Cette case est la propriété de : " << players[player_id] << ".\n";
         players[player_id].pay(players[_owner_id].returnStationsRent(_rent_values));
         players[_owner_id].gain(players[_owner_id].returnStationsRent(_rent_values));
+        return false;
     }
 }

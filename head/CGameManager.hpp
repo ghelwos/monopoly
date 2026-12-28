@@ -17,4 +17,6 @@ public:
     int howManyRemain();
     void printPlayerMoney(int player_id); // DEBUG FONCTION, PUT IN COMMENT
     void rollDicePlayer(int player_id);
+    bool isPlayerInPrison(int player_id);
+    void playerSpendTurnInPrison(int player_id);
 };

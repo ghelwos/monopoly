@@ -96,3 +96,11 @@ void CGameManager::printPlayerMoney(int player_id) {
 void CGameManager::rollDicePlayer(int player_id) {
     _players[player_id].rollDices();
 }
+
+bool CGameManager::isPlayerInPrison(int player_id) {
+    return _players[player_id].isInPrison();
+}
+
+void CGameManager::playerSpendTurnInPrison(int player_id) {
+    _players[player_id].spendTurnInPrison();
+}

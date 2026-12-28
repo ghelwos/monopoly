@@ -5,7 +5,7 @@ CGTPrison::CGTPrison() {
 }
 
 bool CGTPrison::play(std::vector<CPlayer>& players, int player_id) {
-    std::cout << players[player_id] << ", allez en prison !";
+    std::cout << players[player_id] << ", allez en prison !\n";
     players[player_id].goToPrison();
     return false;
 }

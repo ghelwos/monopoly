@@ -76,10 +76,10 @@ bool CPlayer::isInPrison() {
 void CPlayer::spendTurnInPrison() {
     std::cout << "Vous êtes en prison.\n";
     if (_get_out_of_jail_cards != 0) {
-        std::cout << "Vous avez une carte qui vous perme de vous libérer, l'utiliser ? O/N\n";
+        std::cout << "Vous avez une carte qui vous permet de vous libérer, l'utiliser ? O/N\n";
         char answer;
-        std::cin >> answer;
         do {
+            std::cin >> answer;
             if (answer == 'O') {
                 _get_out_of_jail_cards--;
                 _prison_turns_remaining = 0;
@@ -91,7 +91,6 @@ void CPlayer::spendTurnInPrison() {
             }
             else {
                 std::cout << "Veuillez entrer une réponse valide. O/N\n";
-                std::cin >> answer;
             }
         }
         while (answer != 'O' && answer != 'N');
@@ -99,9 +98,10 @@ void CPlayer::spendTurnInPrison() {
     else { // Player didn't have a get out of jail card or didn't use it
         std::cout << "Voulez-vous payer " << BAIL << " ? O/N\n";
         char answer;
-        std::cin >> answer;
         do {
+            std::cin >> answer;
             if (answer == 'O') {
+                std::cout << "Caution payée, vous êtes libre.\n";
                 _money -= 50;
                 _prison_turns_remaining = 0;
                 return;
@@ -111,21 +111,24 @@ void CPlayer::spendTurnInPrison() {
             }
             else {
                 std::cout << "Veuillez enter une réponse valide. O/N\n";
-                std::cin >> answer;
             }
         }
         while (answer != 'O' && answer != 'N');
         // Player didn't want to pay and will roll the dice.
         rollDices();
+        std::cout << _last_dice_roll[0] << " et " << _last_dice_roll[1] << ".\n";
         if (_last_dice_roll[0] == _last_dice_roll[1]) {
+            std::cout << "Bien joué ! Vous êtes libre.\n";
             _prison_turns_remaining = 0;
             return;
         }
         else {
             if (_prison_turns_remaining > 1) {
+                std::cout << "Pas de chance, une prochaine fois.\n";
                 _prison_turns_remaining--;
             }
             else {
+                std::cout << "Temps écoulé, il faut payer la caution.\n";
                 _prison_turns_remaining = 0;
                 _money -= 50;
             }
