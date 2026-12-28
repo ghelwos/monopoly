@@ -15,4 +15,5 @@ public:
     void eliminatePlayer(int player_id);
     void playTile(int player_id, int position);
     int howManyRemain();
+    void printPlayerMoney(int player_id); // DEBUG FONCTION, PUT IN COMMENT
 };

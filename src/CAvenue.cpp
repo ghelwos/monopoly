@@ -1,6 +1,7 @@
 #include "CAvenue.hpp"
 
 CAvenue::CAvenue(const std::string& name, int initial_cost, std::array<int, 6> rent_values, int mortgage_value, int house_cost, const std::string& color_group): CBuyableTile(initial_cost, name, -1, mortgage_value) {
+      _name = name;
       _house_cost = house_cost;
       _house_count = 0;
       _rent_values = rent_values;
@@ -8,14 +9,14 @@ CAvenue::CAvenue(const std::string& name, int initial_cost, std::array<int, 6> r
 }
 
 bool CAvenue::play(std::vector<CPlayer>& players, int player_id) {
-      std::cout << "Vous êtes sur : " << this << ".\n";
+      std::cout << "Vous êtes sur : " << *this << ".\n";
       if (_owner_id == -1) { // Tile is not owned by anybody
             std::cout << "Cette case n'appartient à personne.\n";
             if (players[player_id].hasEnoughMoney(_initial_cost)) {
                   std::cout << "Vous avez suffisament d'argent, voulez-vous l'acheter ? O/N\n";
                   char answer;
-                  std::cin >> answer;
                   do {
+                        std::cin >> answer;
                         if (answer == 'O') {
                               players[player_id].pay(_initial_cost);
                               _owner_id = player_id;
@@ -27,7 +28,6 @@ bool CAvenue::play(std::vector<CPlayer>& players, int player_id) {
                         }
                         else {
                               std::cout << "Veuillez entrer une réponse valide. O/N\n";
-                              std::cin >> answer;
                         }
                   }
                   while (answer != 'O' && answer != 'N');
@@ -46,8 +46,8 @@ bool CAvenue::play(std::vector<CPlayer>& players, int player_id) {
                   else {
                         std::cout << "Voulez-vous construire une maison ? O/N\n";
                         char answer;
-                        std::cin >> answer;
                         do {
+                              std::cin >> answer;
                               if (answer == 'O') {
                                     if(players[player_id].hasEnoughMoney(_house_cost)) {
                                           _house_count++;
@@ -63,7 +63,6 @@ bool CAvenue::play(std::vector<CPlayer>& players, int player_id) {
                               }
                               else {
                                     std::cout << "Veuillez entrer une réponse valide. O/N\n";
-                                    std::cin >> answer;
                               }
                         }
                         while (answer != 'O' && answer != 'N');

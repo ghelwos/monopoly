@@ -31,9 +31,10 @@ public:
     void addCompany();
     void removeCompany();
     int returnCompaniesRent(std::array<int, 2> rent_values, int dice_total);
-    int returnStationsRent(std::array<int, 4>);
+    int returnStationsRent(std::array<int, 4> rent_values);
     void goToPrison();
     void spendTurnInPrison();
     bool isInPrison();
     friend std::ostream& operator<<(std::ostream& out, const CPlayer& player);
+    void printMoney(); // DEBUG FUNCTION, PUT IN COMMENT
 };

@@ -88,3 +88,7 @@ int CGameManager::howManyRemain() {
 void CGameManager::playTile(int player_id, int position) {
     _board[position]->play(_players, player_id);
 }
+
+void CGameManager::printPlayerMoney(int player_id) {
+    _players[player_id].printMoney();
+}

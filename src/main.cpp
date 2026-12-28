@@ -129,9 +129,8 @@ int main(int argc, char *argv[])
     // Initializing game manager
     CGameManager game_manager(players, board);
 
-    game_manager.printBoard();
-
     // Start of the main loop
+    /*
     int player_turn = 0;
     while (game_manager.howManyRemain() != 1) {
         
@@ -143,5 +142,55 @@ int main(int argc, char *argv[])
         else {
             player_turn++;
         }
+    }
+    */
+
+    // DEBUG LOOP
+    std::vector<std::shared_ptr<CTile>> debug_board;
+
+    std::array<int, 6> rent_values = {10, 20, 30, 40, 50, 60};
+    CAvenue *avenue_tile = new CAvenue("rue A", 100, rent_values, 100, 10, "#55A555");
+    avenue_tile->makeMonopoly();
+    debug_board.push_back(std::shared_ptr<CTile>(avenue_tile));
+
+    rent_values = {10, 20, 30, 40, 50, 60};
+    avenue_tile = new CAvenue("rue B", 100, rent_values, 100, 10, "#55A555");
+    debug_board.push_back(std::shared_ptr<CTile>(avenue_tile));
+
+    rent_values = {10, 20, 30, 40, 50, 60};
+    avenue_tile = new CAvenue("rue C", 100, rent_values, 100, 10, "#55A555");
+    debug_board.push_back(std::shared_ptr<CTile>(avenue_tile));
+
+    CFreeParking* fp_tile = new CFreeParking();
+    for (int i = 0 ; i < 5 ; i++) {
+        debug_board.push_back(std::shared_ptr<CTile>(fp_tile));
+    }
+
+    std::vector<CPlayer> debug_players;
+
+    for (int i = 0; i < 2; i++)
+    {
+        std::cout << "Nom du joueur [DEBUG]" << i << " : ";
+        std::string player_name;
+        std::cin >> player_name;
+        CPlayer player(player_name, 8000);
+        debug_players.push_back(player);
+    }
+
+    CGameManager debug_gm(debug_players, debug_board);
+
+    int playerTurn = 0;
+    while(true) {
+        debug_gm.playTile(playerTurn, 0);
+        debug_gm.printPlayerMoney(playerTurn);
+
+        if (playerTurn == 0) {
+            playerTurn = 1;
+        }
+        else {
+            playerTurn = 0;
+        }
+
+        std::cout << std::endl;
     }
 }
