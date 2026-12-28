@@ -21,4 +21,5 @@ public:
     virtual bool play(std::vector<CPlayer>& players, int player_id) = 0; // Returns 1 if auction needed, 0 if not.
     void makeMonopoly();
     void makeNotMonopoly();
+    void updateSprite(int player_id, int status);
 };

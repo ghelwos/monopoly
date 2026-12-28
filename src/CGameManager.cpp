@@ -2,10 +2,12 @@
 #include <iostream>
 #define TILE_SPRITE_SIZE 5
 
-CGameManager::CGameManager(const std::vector<CPlayer>& players, const std::vector<std::shared_ptr<CTile>>& board) {  
+CGameManager::CGameManager(const std::vector<CPlayer>& players, const std::vector<std::shared_ptr<CTile>>& board, int prison_position) {  
     _players = players;
     _board = board;
     _remainingPlayers.assign(_players.size(), 1);
+    _prison_position = prison_position;
+    _player_positions.assign(_players.size(), 0);
 }
 
 void CGameManager::printBoard() {
@@ -85,16 +87,16 @@ int CGameManager::howManyRemain() {
     return players_left;
 }
 
-void CGameManager::playTile(int player_id, int position) {
-    _board[position]->play(_players, player_id);
+void CGameManager::playTurn(int player_id) {
+    _board[_player_positions[player_id]]->play(_players, player_id);
 }
 
 void CGameManager::printPlayerMoney(int player_id) {
     _players[player_id].printMoney();
 }
 
-void CGameManager::rollDicePlayer(int player_id) {
-    _players[player_id].rollDices();
+std::array<int, 2> CGameManager::rollDicePlayer(int player_id) {
+    return _players[player_id].rollDices();
 }
 
 bool CGameManager::isPlayerInPrison(int player_id) {
@@ -103,4 +105,32 @@ bool CGameManager::isPlayerInPrison(int player_id) {
 
 void CGameManager::playerSpendTurnInPrison(int player_id) {
     _players[player_id].spendTurnInPrison();
+}
+
+void CGameManager::movePlayerToPrison(int player_id) {
+    _player_positions[player_id] = _prison_position;
+}
+
+void CGameManager::printPlayerTurn(int player_id) {
+    std::cout << _players[player_id] << '\n';
+}
+
+void CGameManager::updateSpritePlayer(int player_id, int status) {
+    _board[_player_positions[player_id]]->updateSprite(player_id, status);
+}
+
+void CGameManager::movePlayerForward(int player_id) {
+    if (_player_positions[player_id] + _players[player_id].getLastRollTotal() >= _board.size()) { // Exceeded vector size, need to go back to start
+        _player_positions[player_id] = 0; // Makes sure the player does receive salary.
+        playTurn(player_id);
+        _player_positions[player_id] += _players[player_id].getLastRollTotal();
+        _player_positions[player_id] -= _board.size();
+    }
+    else {
+        _player_positions[player_id] += _players[player_id].getLastRollTotal();
+    }
+}
+
+bool CGameManager::isPlayerEliminated(int player_id) {
+    return (_remainingPlayers[player_id] == 0);
 }

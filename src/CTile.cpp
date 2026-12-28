@@ -24,3 +24,46 @@ void CTile::makeMonopoly() {
 void CTile::makeNotMonopoly() {
     _is_monopoly = false;
 }
+
+void CTile::updateSprite(int player_id, int status) {
+    int i;
+    int j;
+    switch(player_id){
+        case 0: {
+            i = TILE_SPRITE_SIZE - 3; 
+            j = 1;
+            break;
+        }
+        case 1: {
+            i = TILE_SPRITE_SIZE - 3; 
+            j = 2;
+            break;
+        }
+        case 2: {
+            i = TILE_SPRITE_SIZE - 3; 
+            j = 3;
+            break;
+        }
+        case 3: {
+            i = TILE_SPRITE_SIZE - 2; 
+            j = 1;
+            break;
+        }
+        case 4: {
+            i = TILE_SPRITE_SIZE - 2; 
+            j = 2;
+            break;
+        }
+        case 5: {
+            i = TILE_SPRITE_SIZE - 2; 
+            j = 3;
+            break;
+        }
+    }
+    if (status == 0) {
+        _sprite[i][j] = '1' + player_id;
+    }
+    if (status == 1) {
+        _sprite[i][j] = ' ';
+    }
+}

@@ -10,10 +10,8 @@
 
 class CPlayer {
 private:
-    bool _is_eliminated;
     std::string _name;
     int _money;
-    int _position;
     std::array<int, 2> _last_dice_roll;
     int _num_stations_owned;
     int _num_companies_owned;
@@ -32,7 +30,7 @@ public:
     void removeCompany();
     int returnCompaniesRent(std::array<int, 2> rent_values, int dice_total);
     int returnStationsRent(std::array<int, 4> rent_values);
-    void goToPrison();
+    void startPrisonTimer();
     void spendTurnInPrison();
     bool isInPrison();
     friend std::ostream& operator<<(std::ostream& out, const CPlayer& player);

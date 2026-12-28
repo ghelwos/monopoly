@@ -17,6 +17,8 @@
 #include <fstream>
 #include <sstream>
 #include <iostream>
+#include <chrono>
+#include <thread>
 #define BASE_MONEY 1500
 
 #ifdef _WIN32
@@ -63,51 +65,56 @@ int main(int argc, char *argv[])
 
     // Initializing the board with tiles
     std::vector<std::shared_ptr<CTile>> board;
+    int current_line = 0;
+    int prison_position;
+
 
     for (const auto& row : rows) {
         if (row[0] == "depart") {
             CStart* start_tile = new CStart(std::stoi(row[1]));
             board.push_back(std::shared_ptr<CTile>(start_tile));
         }
-        if (row[0] == "rue") {
+        else if (row[0] == "rue") {
             std::array<int, 6> rent_values = {std::stoi(row[3]), std::stoi(row[4]), std::stoi(row[5]), std::stoi(row[6]), std::stoi(row[7]), std::stoi(row[8])};
             CAvenue* avenue_tile = new CAvenue(row[1], std::stoi(row[2]), rent_values, std::stoi(row[9]), std::stoi(row[10]), row[11]);
             board.push_back(std::shared_ptr<CTile>(avenue_tile));
         }
-        if (row[0] == "caisse de communaute") {
+        else if (row[0] == "caisse de communaute") {
             CCommunityChest* community_chest_tile = new CCommunityChest();
             board.push_back(std::shared_ptr<CTile>(community_chest_tile));
         }
-        if (row[0] == "taxe") {
+        else if (row[0] == "taxe") {
             CTax* tax_tile = new CTax(std::stoi(row[1]));
             board.push_back(std::shared_ptr<CTile>(tax_tile));
         }
-        if (row[0] == "gare") {
+        else if (row[0] == "gare") {
             std::array<int, 4> rent_values = {std::stoi(row[3]), std::stoi(row[4]), std::stoi(row[5]), std::stoi(row[6])};
             CStation* station_tile = new CStation(row[1], std::stoi(row[2]), rent_values, std::stoi(row[7]));
             board.push_back(std::shared_ptr<CTile>(station_tile));
         }
-        if (row[0] == "chance") {
+        else if (row[0] == "chance") {
             CChance* chance_tile = new CChance();
             board.push_back(std::shared_ptr<CTile>(chance_tile));
         }
-        if (row[0] == "prison") {
+        else if (row[0] == "prison") {
             CPrison* prison_tile = new CPrison(std::stoi(row[1]));
             board.push_back(std::shared_ptr<CTile>(prison_tile));
+            prison_position = current_line;
         }
-        if (row[0] == "parc gratuit") {
+        else if (row[0] == "parc gratuit") {
             CFreeParking* free_parking_tile = new CFreeParking();
             board.push_back(std::shared_ptr<CTile>(free_parking_tile));
         }
-        if (row[0] == "compagnie") {
+        else if (row[0] == "compagnie") {
             std::array<int, 2> rent_values = {std::stoi(row[3]), std::stoi(row[4])};
             CCompany* company_tile = new CCompany(row[1], std::stoi(row[2]), rent_values, std::stoi(row[5]));
             board.push_back(std::shared_ptr<CTile>(company_tile));
         }
-        if (row[0] == "allez en prison") {
+        else if (row[0] == "allez en prison") {
             CGTPrison* go_to_prison_tile = new CGTPrison();
             board.push_back(std::shared_ptr<CTile>(go_to_prison_tile));
         }
+        current_line++;
     }
 
     std::cout << "Plateau initialisé." << std::endl;
@@ -127,20 +134,44 @@ int main(int argc, char *argv[])
     }
 
     // Initializing game manager
-    CGameManager game_manager(players, board);
+    CGameManager game_manager(players, board, prison_position);
 
     // Start of the main loop
     int player_turn = 0;
-    while (game_manager.howManyRemain() != 1) {
-        
+    for (int i = 0 ; i < num_players ; i++) {
+        game_manager.updateSpritePlayer(i, 0);
+    }
 
-        // Next player plays
-        if (player_turn == game_manager.howManyRemain() - 1) {
-            player_turn = 0;
+    while (game_manager.howManyRemain() != 1) {
+        if (game_manager.isPlayerInPrison(player_turn)) {
+            game_manager.movePlayerToPrison(player_turn);
+            game_manager.updateSpritePlayer(player_turn, 0);
+            game_manager.playerSpendTurnInPrison(player_turn);
         }
         else {
-            player_turn++;
+            std::cout << "\x1B[2J\x1B[H" << std::flush;
+            game_manager.printPlayerTurn(player_turn);
+            game_manager.printPlayerMoney(player_turn);
+            std::cout << "On lance les dés !\n";
+            std::this_thread::sleep_for(std::chrono::milliseconds(2000));
+            std::array<int, 2> current_dice = game_manager.rollDicePlayer(player_turn);
+            std::cout << current_dice[0] << " et " << current_dice[1] << ".\n";
+            game_manager.updateSpritePlayer(player_turn, 1);
+            game_manager.movePlayerForward(player_turn);
+            game_manager.updateSpritePlayer(player_turn, 0);
+            game_manager.printBoard();
+            game_manager.playTurn(player_turn);
+            game_manager.printPlayerMoney(player_turn);
+            std::this_thread::sleep_for(std::chrono::milliseconds(2000));
         }
+
+        // Handling which player is going to play next.
+        if (game_manager.howManyRemain() > 1) {
+        do {
+            player_turn = (player_turn + 1) % num_players;
+        } 
+        while (game_manager.isPlayerEliminated(player_turn));
+}
     }
 
 

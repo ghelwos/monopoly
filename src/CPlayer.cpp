@@ -3,8 +3,6 @@
 CPlayer::CPlayer(const std::string& name, int initial_money) {
     _money = initial_money;
     _name = name;
-    _is_eliminated = false;
-    _position = 0;
     _num_companies_owned = 0;
     _num_stations_owned = 0;
     _prison_turns_remaining = 0;
@@ -65,7 +63,7 @@ int CPlayer::returnStationsRent(std::array<int, 4> rent_values) {
     return(rent_values[_num_stations_owned - 1]);
 }
 
-void CPlayer::goToPrison() {
+void CPlayer::startPrisonTimer() {
     _prison_turns_remaining = PRISON_TURNS;
 }
 

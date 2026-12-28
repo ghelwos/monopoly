@@ -8,15 +8,22 @@ class CGameManager {
 private:
     std::vector<CPlayer> _players;
     std::vector<std::shared_ptr<CTile>> _board;
+    std::vector<int> _player_positions;
     std::vector<int> _remainingPlayers; // Vector _players sized, contains 1 if indexed player is still remaining, 0 if not
+    int _prison_position;
 public:
-    CGameManager(const std::vector<CPlayer>& players, const std::vector<std::shared_ptr<CTile>>& board);
+    CGameManager(const std::vector<CPlayer>& players, const std::vector<std::shared_ptr<CTile>>& board, int prison_position);
     void printBoard();
     void eliminatePlayer(int player_id);
-    void playTile(int player_id, int position);
+    void playTurn(int player_id);
     int howManyRemain();
     void printPlayerMoney(int player_id); // DEBUG FONCTION, PUT IN COMMENT
-    void rollDicePlayer(int player_id);
+    std::array<int, 2> rollDicePlayer(int player_id);
     bool isPlayerInPrison(int player_id);
     void playerSpendTurnInPrison(int player_id);
+    void movePlayerToPrison(int player_id);
+    void printPlayerTurn(int player_id);
+    void updateSpritePlayer(int player_id, int status); // Updates tile sprite depending on player_id and status (0 : arriving, 1 : leaving)
+    void movePlayerForward(int player_id);
+    bool isPlayerEliminated(int player_id);
 };
