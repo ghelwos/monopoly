@@ -5,14 +5,14 @@ CCompany::CCompany(const std::string& name, int initial_cost, std::array<int, 2>
 }
 
 bool CCompany::play(std::vector<CPlayer>& players, int player_id) {
-    std::cout << "Vous êtes sur : " << this << ".\n";
+    std::cout << "Vous êtes sur : " << *this << ".\n";
     if (_owner_id == -1) { // This tile is not owned by anybody
         std::cout << "Cette case n'appartient à personne.\n";
         if (players[player_id].hasEnoughMoney(_initial_cost)) {
             std::cout << "Vous avez suffisament d'argent, voulez-vous l'acheter ? O/N\n";
             char answer;
-            std::cin >> answer;
             do {
+                std::cin >> answer;
                 if (answer == 'O') {
                     players[player_id].pay(_initial_cost);
                     players[player_id].addCompany();
@@ -25,7 +25,6 @@ bool CCompany::play(std::vector<CPlayer>& players, int player_id) {
                 }
                 else {
                     std::cout << "Veuillez entrer une réponse valide. O/N\n";
-                    std::cin >> answer;
                 }
             }
             while (answer != 'O' && answer != 'N');
@@ -40,8 +39,9 @@ bool CCompany::play(std::vector<CPlayer>& players, int player_id) {
         return false;
     }
     else { // Tile belongs to another player
-        std::cout << "Cette case est la propriété de : " << players[player_id] << ".\n";
+        std::cout << "Cette case est la propriété de : " << players[_owner_id] << ".\n";
         players[player_id].pay(players[_owner_id].returnCompaniesRent(_rent_values, players[player_id].getLastRollTotal()));
         players[_owner_id].gain(players[_owner_id].returnCompaniesRent(_rent_values, players[player_id].getLastRollTotal()));
+        return false;
     }
 }

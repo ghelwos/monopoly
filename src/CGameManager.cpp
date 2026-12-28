@@ -92,3 +92,7 @@ void CGameManager::playTile(int player_id, int position) {
 void CGameManager::printPlayerMoney(int player_id) {
     _players[player_id].printMoney();
 }
+
+void CGameManager::rollDicePlayer(int player_id) {
+    _players[player_id].rollDices();
+}

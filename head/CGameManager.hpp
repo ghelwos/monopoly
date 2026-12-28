@@ -16,4 +16,5 @@ public:
     void playTile(int player_id, int position);
     int howManyRemain();
     void printPlayerMoney(int player_id); // DEBUG FONCTION, PUT IN COMMENT
+    void rollDicePlayer(int player_id);
 };

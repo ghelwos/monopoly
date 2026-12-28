@@ -149,16 +149,7 @@ int main(int argc, char *argv[])
     std::vector<std::shared_ptr<CTile>> debug_board;
 
     std::array<int, 6> rent_values = {10, 20, 30, 40, 50, 60};
-    CAvenue *avenue_tile = new CAvenue("rue A", 100, rent_values, 100, 10, "#55A555");
-    avenue_tile->makeMonopoly();
-    debug_board.push_back(std::shared_ptr<CTile>(avenue_tile));
-
-    rent_values = {10, 20, 30, 40, 50, 60};
-    avenue_tile = new CAvenue("rue B", 100, rent_values, 100, 10, "#55A555");
-    debug_board.push_back(std::shared_ptr<CTile>(avenue_tile));
-
-    rent_values = {10, 20, 30, 40, 50, 60};
-    avenue_tile = new CAvenue("rue C", 100, rent_values, 100, 10, "#55A555");
+    CCompany *avenue_tile = new CCompany("compagnie A", 100, {20, 40}, 50);
     debug_board.push_back(std::shared_ptr<CTile>(avenue_tile));
 
     CFreeParking* fp_tile = new CFreeParking();
@@ -179,16 +170,17 @@ int main(int argc, char *argv[])
 
     CGameManager debug_gm(debug_players, debug_board);
 
-    int playerTurn = 0;
+    int player_turn = 0;
     while(true) {
-        debug_gm.playTile(playerTurn, 0);
-        debug_gm.printPlayerMoney(playerTurn);
+        debug_gm.rollDicePlayer(player_turn);
+        debug_gm.playTile(player_turn, 0);
+        debug_gm.printPlayerMoney(player_turn);
 
-        if (playerTurn == 0) {
-            playerTurn = 1;
+        if (player_turn == 0) {
+            player_turn = 1;
         }
         else {
-            playerTurn = 0;
+            player_turn = 0;
         }
 
         std::cout << std::endl;

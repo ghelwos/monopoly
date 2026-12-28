@@ -1,6 +1,7 @@
 #include "CBuyableTile.hpp"
 
-CBuyableTile::CBuyableTile(int initial_cost, const std::string&, int owner_id, int mortgage_value) {
+CBuyableTile::CBuyableTile(int initial_cost, const std::string& name, int owner_id, int mortgage_value) {
+	_name = name;
 	_owner_id = -1;
 	_initial_cost = initial_cost;
 	_mortgage_value = mortgage_value;
