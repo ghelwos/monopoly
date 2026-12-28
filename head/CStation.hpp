@@ -9,5 +9,5 @@ private:
     std::shared_ptr<int> _stations_owned;
 public:
     CStation(const std::string& name, int initial_cost, std::array<int, 4> rent_values, int mortgage_value);
-    void buy(int player_id);
+    bool play(std::vector<CPlayer>& players, int player_id) override;
 };

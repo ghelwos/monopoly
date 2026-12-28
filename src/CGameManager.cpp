@@ -84,3 +84,7 @@ int CGameManager::howManyRemain() {
     }
     return players_left;
 }
+
+void CGameManager::playTile(int player_id, int position) {
+    _board[position]->play(_players, player_id);
+}

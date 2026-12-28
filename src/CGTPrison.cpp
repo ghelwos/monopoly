@@ -3,3 +3,9 @@
 CGTPrison::CGTPrison() {
     _sprite[1] = "|!!!|";
 }
+
+bool CGTPrison::play(std::vector<CPlayer>& players, int player_id) {
+    std::cout << players[player_id] << ", allez en prison !";
+    players[player_id].goToPrison();
+    return false;
+}

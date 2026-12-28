@@ -1,7 +1,9 @@
 #pragma once
 #include <string>
 #include <array>
+#include <vector>
 #include <iostream>
+#include "CPlayer.hpp"
 #define TILE_SPRITE_SIZE 5
 
 class CTile {
@@ -10,9 +12,13 @@ protected:
     int _owner_id; // -1 if no owner
     std::array<std::string, TILE_SPRITE_SIZE> _sprite = {"+---+", "|   |", "|   |", "|   |", "+---+"};
     std::string _colour = "#FFFFFF";
+    bool _is_monopoly;
 
 public:
     std::string return_line_from_sprite(int id);
     std::array<int, 3> return_rgb();
-    std::ostream& operator<<(std::ostream& out);
+    friend std::ostream& operator<<(std::ostream& out, const CTile& tile);
+    virtual bool play(std::vector<CPlayer>& players, int player_id) = 0; // Returns 1 if auction needed, 0 if not.
+    void makeMonopoly();
+    void makeNotMonopoly();
 };

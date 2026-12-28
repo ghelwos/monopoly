@@ -6,3 +6,111 @@ CAvenue::CAvenue(const std::string& name, int initial_cost, std::array<int, 6> r
       _rent_values = rent_values;
       _colour = color_group;
 }
+
+bool CAvenue::play(std::vector<CPlayer>& players, int player_id) {
+      std::cout << "Vous êtes sur : " << this << ".\n";
+      if (_owner_id == -1) { // Tile is not owned by anybody
+            std::cout << "Cette case n'appartient à personne.\n";
+            if (players[player_id].hasEnoughMoney(_initial_cost)) {
+                  std::cout << "Vous avez suffisament d'argent, voulez-vous l'acheter ? O/N\n";
+                  char answer;
+                  std::cin >> answer;
+                  do {
+                        if (answer == 'O') {
+                              players[player_id].pay(_initial_cost);
+                              _owner_id = player_id;
+                              std::cout << "Propriété acquise !\n";
+                              return false;
+                        }
+                        else if (answer == 'N') { // Player doesn't want to buy tile, need to start auction.
+                              return true;
+                        }
+                        else {
+                              std::cout << "Veuillez entrer une réponse valide. O/N\n";
+                              std::cin >> answer;
+                        }
+                  }
+                  while (answer != 'O' && answer != 'N');
+            }
+            else { // Player doesn't have enough money, need to start auction
+                  std::cout << "Vous n'avez pas assez d'argent pour acheter cette propriété.\n";
+                  return true;
+            }
+      }
+      else if (_owner_id == player_id) { // Tile belongs to this player
+            std::cout << "Cette case vous appartient.\n";
+            if (_is_monopoly) { // Tile is part of a monopoly.
+                  if (_house_count == 5) {
+                        std::cout << "Vous possédez déjà un hôtel ici, impossible de construire davantage.\n";
+                  }
+                  else {
+                        std::cout << "Voulez-vous construire une maison ? O/N\n";
+                        char answer;
+                        std::cin >> answer;
+                        do {
+                              if (answer == 'O') {
+                                    if(players[player_id].hasEnoughMoney(_house_cost)) {
+                                          _house_count++;
+                                          players[player_id].pay(_house_cost);
+                                          updateSprite();
+                                    }
+                                    else {
+                                          std::cout << "Vous n'avez pas suffisament d'argent pour bâtir de nouvelle maison.\n";
+                                    }
+                              }
+                              else if (answer == 'N') { // 
+                                    std::cout << "Pas de maison ajoutée.\n";
+                              }
+                              else {
+                                    std::cout << "Veuillez entrer une réponse valide. O/N\n";
+                                    std::cin >> answer;
+                              }
+                        }
+                        while (answer != 'O' && answer != 'N');
+                  }
+            }
+            else {
+                  std::cout << "Vous n'avez pas le monopole, vous ne pouvez pas construire sur cette case.\n";
+            }
+            return false;
+      }
+      else { // Tile belongs to another player
+            std::cout << "Cette case est la propriété de : " << players[player_id] << ".\n";
+            if (_is_monopoly) {
+                  players[player_id].pay(_rent_values[_house_count] * 2);
+                  players[_owner_id].gain(_rent_values[_house_count] * 2);
+            }
+            else {
+                  players[player_id].pay(_rent_values[_house_count]);
+                  players[_owner_id].gain(_rent_values[_house_count]);
+            return false;
+      }
+      }
+      return false;
+} 
+
+void CAvenue::updateSprite() {
+      switch(_house_count) {
+            case 0: {
+                  _sprite[1] = {'|', ' ', ' ', ' ', '|'};
+            }
+            case 1: {
+                  _sprite[1] = {'|', '1', 'M', ' ', '|'};
+            }
+            case 2: {
+                  _sprite[1] = {'|', '2', 'M', ' ', '|'};
+            }
+            case 3: {
+                  _sprite[1] = {'|', '3', 'M', ' ', '|'};
+            }
+            case 4: {
+                  _sprite[1] = {'|', '4', 'M', ' ', '|'};
+            }
+            case 5: {
+                  _sprite[1] = {'|', ' ', 'H', ' ', '|'};
+            }
+            default: {
+                  _sprite[1] = {'|', ' ', ' ', ' ', '|'};
+            }
+      }
+}

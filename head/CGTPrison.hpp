@@ -4,5 +4,5 @@
 class CGTPrison : public CTile {
 public:
     CGTPrison();
-    void send_to_prison(int player_id);
+    bool play(std::vector<CPlayer>& players, int player_id) override;
 };

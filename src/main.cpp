@@ -122,7 +122,7 @@ int main(int argc, char *argv[])
         std::cout << "Nom du joueur " << i << " : ";
         std::string player_name;
         std::cin >> player_name;
-        CPlayer player(player_name, BASE_MONEY, i);
+        CPlayer player(player_name, BASE_MONEY);
         players.push_back(player);
     }
 
@@ -134,6 +134,7 @@ int main(int argc, char *argv[])
     // Start of the main loop
     int player_turn = 0;
     while (game_manager.howManyRemain() != 1) {
+        
 
         // Next player plays
         if (player_turn == game_manager.howManyRemain() - 1) {

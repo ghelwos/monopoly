@@ -11,5 +11,4 @@ public:
     void buy(int player_id);
     void mortgage();
     void unmortgage();
-    ~CBuyableTile();
 };

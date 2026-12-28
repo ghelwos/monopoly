@@ -12,6 +12,7 @@ private:
 public:
     CGameManager(const std::vector<CPlayer>& players, const std::vector<std::shared_ptr<CTile>>& board);
     void printBoard();
-    void eliminatePlayer(int playerId);
+    void eliminatePlayer(int player_id);
+    void playTile(int player_id, int position);
     int howManyRemain();
 };

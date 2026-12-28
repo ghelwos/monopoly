@@ -12,7 +12,15 @@ std::array<int, 3> CTile::return_rgb() {
     return res;
 }
 
-std::ostream& CTile::operator<<(std::ostream& out) {
-    out << _name;
+std::ostream& operator<<(std::ostream& out, const CTile& tile) {
+    out << tile._name;
     return out;
+}
+
+void CTile::makeMonopoly() {
+    _is_monopoly = true;
+}
+
+void CTile::makeNotMonopoly() {
+    _is_monopoly = false;
 }
