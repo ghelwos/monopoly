@@ -11,6 +11,7 @@ CAvenue::CAvenue(const std::string& name, int initial_cost, std::array<int, 6> r
 bool CAvenue::play(std::vector<CPlayer>& players, int player_id) {
       std::cout << "Vous êtes sur : " << *this << ".\n";
       if (_owner_id == -1) { // Tile is not owned by anybody
+            std::cout << "Le prix d'achat est de :" << _initial_cost << " euros.\n";
             std::cout << "Cette case n'appartient à personne.\n";
             if (players[player_id].hasEnoughMoney(_initial_cost)) {
                   std::cout << "Vous avez suffisament d'argent, voulez-vous l'acheter ? O/N\n";

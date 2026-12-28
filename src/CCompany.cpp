@@ -8,6 +8,7 @@ bool CCompany::play(std::vector<CPlayer>& players, int player_id) {
     std::cout << "Vous êtes sur : " << *this << ".\n";
     if (_owner_id == -1) { // This tile is not owned by anybody
         std::cout << "Cette case n'appartient à personne.\n";
+        std::cout << "Le prix d'achat est de :" << _initial_cost << " euros.\n";
         if (players[player_id].hasEnoughMoney(_initial_cost)) {
             std::cout << "Vous avez suffisament d'argent, voulez-vous l'acheter ? O/N\n";
             char answer;

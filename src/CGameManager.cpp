@@ -112,7 +112,7 @@ void CGameManager::movePlayerToPrison(int player_id) {
 }
 
 void CGameManager::printPlayerTurn(int player_id) {
-    std::cout << _players[player_id] << '\n';
+    std::cout << "Tour de : " <<  _players[player_id] << '\n';
 }
 
 void CGameManager::updateSpritePlayer(int player_id, int status) {
@@ -120,15 +120,16 @@ void CGameManager::updateSpritePlayer(int player_id, int status) {
 }
 
 void CGameManager::movePlayerForward(int player_id) {
-    if (_player_positions[player_id] + _players[player_id].getLastRollTotal() >= _board.size()) { // Exceeded vector size, need to go back to start
-        _player_positions[player_id] = 0; // Makes sure the player does receive salary.
-        playTurn(player_id);
-        _player_positions[player_id] += _players[player_id].getLastRollTotal();
-        _player_positions[player_id] -= _board.size();
+    int destination = _player_positions[player_id] + _players[player_id].getLastRollTotal();
+
+    if (destination >= _board.size()) {
+        _player_positions[player_id] = 0;
+        if (destination % _board.size() != 0) {
+            playTurn(player_id);
+        }
     }
-    else {
-        _player_positions[player_id] += _players[player_id].getLastRollTotal();
-    }
+
+    _player_positions[player_id] = destination % _board.size();
 }
 
 bool CGameManager::isPlayerEliminated(int player_id) {
