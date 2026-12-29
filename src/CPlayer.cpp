@@ -55,11 +55,11 @@ void CPlayer::removeStation() {
     _num_stations_owned--;
 }
 
-int CPlayer::returnCompaniesRent(std::array<int, 2> rent_values, int dice_total) {
+int CPlayer::returnCompaniesRent(const std::array<int, 2>& rent_values, int dice_total) {
     return(rent_values[_num_companies_owned - 1] * dice_total);
 }
 
-int CPlayer::returnStationsRent(std::array<int, 4> rent_values) {
+int CPlayer::returnStationsRent(const std::array<int, 4>& rent_values) {
     return(rent_values[_num_stations_owned - 1]);
 }
 

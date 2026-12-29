@@ -28,8 +28,8 @@ public:
     void removeStation();
     void addCompany();
     void removeCompany();
-    int returnCompaniesRent(std::array<int, 2> rent_values, int dice_total);
-    int returnStationsRent(std::array<int, 4> rent_values);
+    int returnCompaniesRent(const std::array<int, 2>& rent_values, int dice_total);
+    int returnStationsRent(const std::array<int, 4>& rent_values);
     void startPrisonTimer();
     void spendTurnInPrison();
     bool isInPrison();

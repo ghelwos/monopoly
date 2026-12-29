@@ -1,6 +1,6 @@
 #include "CCompany.hpp"
 
-CCompany::CCompany(const std::string& name, int initial_cost, std::array<int, 2> rent_values, int mortgage_value) : CBuyableTile(initial_cost, name, mortgage_value), _rent_values(rent_values) {
+CCompany::CCompany(const std::string& name, int initial_cost, const std::array<int, 2>& rent_values, int mortgage_value) : CBuyableTile(initial_cost, name, mortgage_value), _rent_values(rent_values) {
     _sprite[1] = "|CMP|";
 }
 

@@ -6,14 +6,16 @@
 CGameManager::CGameManager(const std::vector<CPlayer>& players, const std::vector<std::shared_ptr<CTile>>& board, int prison_position) {  
     _players = players;
     _board = board;
-    _remainingPlayers.assign(_players.size(), remaining);
+    _board_size = static_cast<int>(_board.size());
+    _nb_players = static_cast<int>(_players.size());
+    _remainingPlayers.assign(_nb_players, remaining);
     _prison_position = prison_position;
-    _player_positions.assign(_players.size(), 0);
+    _player_positions.assign(_nb_players, 0);
 }
 
 void CGameManager::printBoard() {
     // First line
-    int n = _board.size();
+    int n = _board_size;
     int top_left = n / 2;
     int bottom_left = n / 4;
     int top_right = 3 * n / 4 + 1;
@@ -77,7 +79,7 @@ void CGameManager::printBoard() {
 void CGameManager::eliminatePlayer(int player_id) {
     std::cout << _players[player_id] << " est maintenant éliminé.\n";
     _remainingPlayers[player_id] = eliminated;
-    for (int i = 0 ; i < static_cast<int>(_board.size()) ; i++) {
+    for (int i = 0 ; i < _board_size ; i++) {
         if (_board[i]->isOwner(player_id)) {
             do {
                 _board[i]->downgrade(_players[player_id]);
@@ -89,7 +91,7 @@ void CGameManager::eliminatePlayer(int player_id) {
 
 int CGameManager::howManyRemain() {
     int players_left = 0;
-    for (int i = 0 ; i < static_cast<int>(_players.size()) ; i++) {
+    for (int i = 0 ; i < _nb_players ; i++) {
         if (_remainingPlayers[i] == remaining) {
             players_left++;
         }
@@ -132,14 +134,14 @@ void CGameManager::updateSpritePlayer(int player_id, EMovementStatus status) {
 void CGameManager::movePlayerForward(int player_id) {
     int destination = _player_positions[player_id] + _players[player_id].getLastRollTotal();
 
-    if (destination >= static_cast<int>(_board.size())) {
+    if (destination >= _board_size) {
         _player_positions[player_id] = 0;
-        if (destination % _board.size() != 0) {
+        if (destination % _board_size != 0) {
             playTurn(player_id);
         }
     }
 
-    _player_positions[player_id] = destination % _board.size();
+    _player_positions[player_id] = destination % _board_size;
 }
 
 bool CGameManager::isPlayerEliminated(int player_id) {
@@ -166,7 +168,7 @@ void CGameManager::updateMonopolies() {
 }
 
 void CGameManager::listPosessions(int player_id) {
-    for (int i = 0 ; i < static_cast<int>(_board.size()) ; i++) {
+    for (int i = 0 ; i < _board_size ; i++) {
         if (_board[i]->isOwner(player_id)) {
             std::cout << i << " ";
             _board[i]->printInfos();
@@ -175,7 +177,7 @@ void CGameManager::listPosessions(int player_id) {
 }
 
 void CGameManager::checkBankruptcy() {
-    for (int i = 0 ; i < static_cast<int>(_players.size()) ; i++) {
+    for (int i = 0 ; i < _nb_players ; i++) {
         if (_players[i].isBankrupt()) { // Start bankruptcy process
             std::cout << _players[i] << ", vous êtes en banqueroute ! Votre solde actuel :\n";
             _players[i].printMoney();
@@ -188,7 +190,7 @@ void CGameManager::checkBankruptcy() {
                 if (answer == "A") {
                     eliminatePlayer(i);
                 }
-                else if (std::stoi(answer) >= 0 && std::stoi(answer) < static_cast<int>(_board.size())) {
+                else if (std::stoi(answer) >= 0 && std::stoi(answer) < _board_size) {
                     if (_board[std::stoi(answer)]->isOwner(i)) {
                         _board[std::stoi(answer)]->downgrade(_players[i]);
                     }
@@ -210,7 +212,7 @@ void CGameManager::auctionTilePlayer(int player_id) {
 }
 
 bool CGameManager::hasPlayerMortgages(int player_id) {
-    for (int i = 0 ; i < static_cast<int>(_board.size()) ; i++) {
+    for (int i = 0 ; i < _board_size ; i++) {
         if (_board[i]->isOwner(player_id) && _board[i]->isMortgaged()) {
             return true;
         }
@@ -226,7 +228,7 @@ void CGameManager::handleMortgages(int player_id) {
             printPlayerMortgages(player_id);
             std::cout << "Veuillez entrer la position à racheter ou Q si vous ne voulez en racheter aucune.\n";
             std::cin >> answer;
-            if (std::stoi(answer) >= 0 && std::stoi(answer) < static_cast<int>(_board.size())) {
+            if (std::stoi(answer) >= 0 && std::stoi(answer) < _board_size) {
                 if (_board[std::stoi(answer)]->isOwner(player_id)) {
                     bool has_bought_back = _board[std::stoi(answer)]->buyBack(_players[player_id]);
                     if (has_bought_back) {
@@ -249,7 +251,7 @@ void CGameManager::handleMortgages(int player_id) {
 }
 
 void CGameManager::printPlayerMortgages(int player_id) {
-    for (int i = 0 ; i < static_cast<int>(_board.size()) ; i++) {
+    for (int i = 0 ; i < _board_size ; i++) {
         if (_board[i]->isOwner(player_id) && _board[i]->isMortgaged()) {
             _board[i]->printInfos();
         }

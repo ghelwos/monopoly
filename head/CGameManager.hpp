@@ -13,6 +13,8 @@ private:
     std::vector<int> _player_positions;
     std::vector<EPlayerStatus> _remainingPlayers; 
     int _prison_position;
+    int _board_size;
+    int _nb_players;
 public:
     CGameManager(const std::vector<CPlayer>& players, const std::vector<std::shared_ptr<CTile>>& board, int prison_position);
     void printBoard();

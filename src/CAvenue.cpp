@@ -1,6 +1,6 @@
 #include "CAvenue.hpp"
 
-CAvenue::CAvenue(const std::string& name, int initial_cost, std::array<int, 6> rent_values, int mortgage_value, int house_cost, const std::string& color_group): CBuyableTile(initial_cost, name, mortgage_value) {
+CAvenue::CAvenue(const std::string& name, int initial_cost, const std::array<int, 6>& rent_values, int mortgage_value, int house_cost, const std::string& color_group): CBuyableTile(initial_cost, name, mortgage_value) {
       _name = name;
       _house_cost = house_cost;
       _house_count = 0;
