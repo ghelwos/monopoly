@@ -122,8 +122,14 @@ void CAvenue::downgrade(CPlayer& player) {
             player.gain(_house_cost / 2);
       }
       else {
-            std::cout << *this << " :  est maintenant libre de tout propriétaire.\n";
-	      _owner_id = -1;
-	      player.gain(_initial_cost / 2);
+            if (_is_mortgaged) {
+                  std::cout << *this << " :  est maintenant libre de tout propriétaire.\n";
+	            _owner_id = -1;
+            }
+            else {
+                  std::cout << *this << " : est maintenant hypothéquée.\n";
+                  mortgage();
+                  player.gain(_mortgage_value);
+            }
       }
 }

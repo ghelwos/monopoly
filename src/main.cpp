@@ -137,7 +137,6 @@ int main(int argc, char *argv[])
     CGameManager game_manager(players, board, prison_position);
 
     // Start of the main loop
-    // TODO : handle auctions
     int player_turn = 0;
     int previous_turn = -1;
     for (int i = 0 ; i < num_players ; i++) {
@@ -155,6 +154,9 @@ int main(int argc, char *argv[])
             std::cout << "\x1B[2J\x1B[H" << std::flush;
             game_manager.printPlayerTurn(player_turn);
             game_manager.printPlayerMoney(player_turn);
+
+            game_manager.handleMortgages(player_turn);
+
             std::cout << "On lance les dés !\n";
             std::this_thread::sleep_for(std::chrono::milliseconds(2000));
             current_dice = game_manager.rollDicePlayer(player_turn);
@@ -163,7 +165,11 @@ int main(int argc, char *argv[])
             game_manager.movePlayerForward(player_turn);
             game_manager.updateSpritePlayer(player_turn, arriving);
             game_manager.printBoard();
-            game_manager.playTurn(player_turn);
+
+            if (game_manager.playTurn(player_turn)){
+                game_manager.auctionTilePlayer(player_turn);
+            }
+
             game_manager.printPlayerMoney(player_turn);
             std::this_thread::sleep_for(std::chrono::milliseconds(2000));
         }

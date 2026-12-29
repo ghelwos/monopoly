@@ -17,7 +17,7 @@ public:
     CGameManager(const std::vector<CPlayer>& players, const std::vector<std::shared_ptr<CTile>>& board, int prison_position);
     void printBoard();
     void eliminatePlayer(int player_id);
-    void playTurn(int player_id);
+    bool playTurn(int player_id); // Plays player on tile, returns true if need to auction said tile.
     int howManyRemain();
     void printPlayerMoney(int player_id); // DEBUG FONCTION, PUT IN COMMENT
     std::array<int, 2> rollDicePlayer(int player_id);
@@ -32,4 +32,8 @@ public:
     void updateMonopolies();
     void checkBankruptcy();
     void listPosessions(int player_id);
+    void auctionTilePlayer(int player_id);
+    bool hasPlayerMortgages(int player_id);
+    void handleMortgages(int player_id);
+    void printPlayerMortgages(int player_id);
 };

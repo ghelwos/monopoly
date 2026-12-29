@@ -48,8 +48,14 @@ bool CCompany::play(std::vector<CPlayer>& players, int player_id) {
 }
 
 void CCompany::downgrade(CPlayer& player) {
-    std::cout << *this << " :  est maintenant libre de tout propriétaire.\n";
-    player.gain(_mortgage_value / 2);
-    _owner_id = -1;
-    player.removeCompany();
+    if (_is_mortgaged) {
+        std::cout << *this << " :  est maintenant libre de tout propriétaire.\n";
+        _owner_id = -1;
+        player.removeCompany();
+    }
+    else {
+        std::cout << *this << " : est maintenant hypothéquée.\n";
+        mortgage();
+        player.gain(_mortgage_value);
+    }
 }

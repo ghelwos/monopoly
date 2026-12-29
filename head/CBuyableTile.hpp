@@ -9,7 +9,9 @@ protected:
 public:
     CBuyableTile(int initial_cost, const std::string& name, int owner_id, int mortgage_value);
     void mortgage();
-    void unmortgage();
+    int unmortgage(); // Unmortgages property and returns value that should be earned by the player.
     void printInfos() override;
+    bool isMortgaged();
     virtual void downgrade(CPlayer& player) override;
+    bool buyBack(CPlayer& player) override;
 };

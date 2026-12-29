@@ -29,4 +29,7 @@ public:
     virtual void downgrade(CPlayer& player);
     bool isOwner(int player_id);
     virtual void printInfos(); 
+    virtual void auction();
+    virtual bool isMortgaged();
+    virtual bool buyBack(CPlayer& player);
 };

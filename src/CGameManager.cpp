@@ -97,8 +97,8 @@ int CGameManager::howManyRemain() {
     return players_left;
 }
 
-void CGameManager::playTurn(int player_id) {
-    _board[_player_positions[player_id]]->play(_players, player_id);
+bool CGameManager::playTurn(int player_id) {
+    return _board[_player_positions[player_id]]->play(_players, player_id);
 }
 
 void CGameManager::printPlayerMoney(int player_id) {
@@ -167,7 +167,7 @@ void CGameManager::updateMonopolies() {
 
 void CGameManager::listPosessions(int player_id) {
     for (int i = 0 ; i < _board.size() ; i++) {
-        if (_board[i]->isOwner(-1) != true) {
+        if (_board[i]->isOwner(player_id)) {
             std::cout << i << " ";
             _board[i]->printInfos();
         }
@@ -201,6 +201,57 @@ void CGameManager::checkBankruptcy() {
                 }
             }
             while (_players[i].isBankrupt() && answer != "A");
+        }
+    }
+}
+
+void CGameManager::auctionTilePlayer(int player_id) {
+    _board[_player_positions[player_id]]->auction();
+}
+
+bool CGameManager::hasPlayerMortgages(int player_id) {
+    for (int i = 0 ; i < _board.size() ; i++) {
+        if (_board[i]->isOwner(player_id) && _board[i]->isMortgaged()) {
+            return true;
+        }
+    }
+    return false;
+}
+
+void CGameManager::handleMortgages(int player_id) {
+    if (hasPlayerMortgages(player_id)) {
+        std::string answer;
+        do {
+            std::cout << "Vous avez une ou plusieurs propriétés hypothéquée(s) !\n";
+            printPlayerMortgages(player_id);
+            std::cout << "Veuillez entrer la position à racheter ou Q si vous ne voulez en racheter aucune.\n";
+            std::cin >> answer;
+            if (std::stoi(answer) >= 0 && std::stoi(answer) < _board.size()) {
+                if (_board[std::stoi(answer)]->isOwner(player_id)) {
+                    bool has_bought_back = _board[std::stoi(answer)]->buyBack(_players[player_id]);
+                    if (has_bought_back) {
+                        std::cout << "Propriété rachetée !\n";
+                    }
+                    else {
+                        std::cout << "Vous n'avez pas assez d'argent pour racheter cette propriété !\n";
+                    }
+                }
+                else {
+                    std::cout << "Cette propriété ne vous appartient pas.\n";
+                }
+            }
+            else {
+                std::cout << "Veuillez entrer une réponse valide.\n";
+            }
+        }
+        while (answer != "Q" && hasPlayerMortgages(player_id));
+    }
+}
+
+void CGameManager::printPlayerMortgages(int player_id) {
+    for (int i = 0 ; i < _board.size() ; i++) {
+        if (_board[i]->isOwner(player_id) && _board[i]->isMortgaged()) {
+            _board[i]->printInfos();
         }
     }
 }

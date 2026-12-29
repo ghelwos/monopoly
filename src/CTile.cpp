@@ -91,5 +91,19 @@ void CTile::printInfos() {
 }
 
 void CTile::downgrade(CPlayer& player) {
-    std::cout << "This is not supposed to happen.\n";
+    std::cout << "Absolument impossible, il doit y avoir une erreur.\n";
+}
+
+void CTile::auction() {
+    std::cout << "Absolument impossible, il doit y avoir une erreur.\n";
+}
+
+bool CTile::isMortgaged() {
+    std::cout << "Absolument impossible, il doit y avoir une erreur.\n";
+    return false;
+}
+
+bool CTile::buyBack(CPlayer& player) {
+    std::cout << "Absolument impossible, il doit y avoir une erreur.\n";
+    return false;
 }

@@ -50,8 +50,14 @@ bool CStation::play(std::vector<CPlayer>& players, int player_id) {
 }
 
 void CStation::downgrade(CPlayer& player) {
-    std::cout << *this << " :  est maintenant libre de tout propriétaire.\n";
-    player.gain(_mortgage_value / 2);
-    _owner_id = -1;
-    player.removeStation();
+    if (_is_mortgaged) {
+        std::cout << *this << " :  est maintenant libre de tout propriétaire.\n";
+        _owner_id = -1;
+        player.removeStation();
+    }
+    else {
+        std::cout << *this << " :  est maintenant hypothéquée.\n";
+        player.gain(_mortgage_value);
+        mortgage();
+    }
 }
