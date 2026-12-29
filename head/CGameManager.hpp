@@ -3,14 +3,15 @@
 #include "CTile.hpp"
 #include <memory>
 #include <vector>
-#include <map>
+
+enum EPlayerStatus {remaining, eliminated};
 
 class CGameManager {
 private:
     std::vector<CPlayer> _players;
     std::vector<std::shared_ptr<CTile>> _board;
     std::vector<int> _player_positions;
-    std::vector<int> _remainingPlayers; // Vector _players sized, contains 1 if indexed player is still remaining, 0 if not
+    std::vector<EPlayerStatus> _remainingPlayers; 
     int _prison_position;
 public:
     CGameManager(const std::vector<CPlayer>& players, const std::vector<std::shared_ptr<CTile>>& board, int prison_position);
@@ -24,9 +25,11 @@ public:
     void playerSpendTurnInPrison(int player_id);
     void movePlayerToPrison(int player_id);
     void printPlayerTurn(int player_id);
-    void updateSpritePlayer(int player_id, int status); // Updates tile sprite depending on player_id and status (0 : arriving, 1 : leaving)
+    void updateSpritePlayer(int player_id, EMovementStatus); // Updates tile sprite depending on player_id and status (0 : arriving, 1 : leaving)
     void movePlayerForward(int player_id);
     bool isPlayerEliminated(int player_id);
     void startPrisonTimerPlayer(int player_id);
     void updateMonopolies();
+    void checkBankruptcy();
+    void listPosessions(int player_id);
 };

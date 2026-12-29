@@ -8,7 +8,8 @@ protected:
     bool _is_mortgaged;
 public:
     CBuyableTile(int initial_cost, const std::string& name, int owner_id, int mortgage_value);
-    void buy(int player_id);
     void mortgage();
     void unmortgage();
+    void printInfos() override;
+    virtual void downgrade(CPlayer& player) override;
 };

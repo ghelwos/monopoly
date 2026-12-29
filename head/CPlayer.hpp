@@ -33,6 +33,7 @@ public:
     void startPrisonTimer();
     void spendTurnInPrison();
     bool isInPrison();
+    bool isBankrupt();
     friend std::ostream& operator<<(std::ostream& out, const CPlayer& player);
     void printMoney();
 };

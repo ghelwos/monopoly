@@ -135,5 +135,9 @@ void CPlayer::spendTurnInPrison() {
 }
 
 void CPlayer::printMoney() {
-    std::cout << "Le joueur " << *this << " possède " << _money << " euros.\n";
+    std::cout << *this << " possède " << _money << " euros.\n";
+}
+
+bool CPlayer::isBankrupt() {
+    return _money < 0;
 }

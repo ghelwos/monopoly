@@ -10,4 +10,5 @@ public:
     CAvenue(const std::string& name, int initial_cost, std::array<int, 6> rent_values, int mortgage_value, int house_cost, const std::string& color_group);
     bool play(std::vector<CPlayer>& players, int player_id) override; // Returns 1 if auction needed, 0 if not.
     void updateSprite();
+    void downgrade(CPlayer& player) override;
 };

@@ -25,7 +25,7 @@ void CTile::makeNotMonopoly() {
     _is_monopoly = false;
 }
 
-void CTile::updateSprite(int player_id, int status) {
+void CTile::updateSprite(int player_id, EMovementStatus status) {
     int i;
     int j;
     switch(player_id){
@@ -60,10 +60,10 @@ void CTile::updateSprite(int player_id, int status) {
             break;
         }
     }
-    if (status == 0) {
+    if (status == arriving) {
         _sprite[i][j] = '1' + player_id;
     }
-    if (status == 1) {
+    if (status == leaving) {
         _sprite[i][j] = ' ';
     }
 }
@@ -80,4 +80,16 @@ void CTile::checkMonopoly(const std::vector<std::shared_ptr<CTile>>& same_color_
     for (const auto& tile : same_color_tiles) {
         tile->_is_monopoly = should_be;
     }
+}
+
+bool CTile::isOwner(int player_id) {
+    return player_id == _owner_id;
+}
+
+void CTile::printInfos() {
+    std::cout << *this << "\n";
+}
+
+void CTile::downgrade(CPlayer& player) {
+    std::cout << "This is not supposed to happen.\n";
 }

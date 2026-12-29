@@ -8,6 +8,15 @@ CBuyableTile::CBuyableTile(int initial_cost, const std::string& name, int owner_
 	_is_mortgaged = false;
 }
 
-void CBuyableTile::buy(int) {}
+void CBuyableTile::printInfos() {
+	std::cout << *this << " : " << _mortgage_value << " euros de valeur à l'hypothèque.\n";
+}
+
+void CBuyableTile::downgrade(CPlayer& player) {
+	std::cout << *this << " :  est maintenant libre de tout propriétaire.\n";
+	_owner_id = -1;
+	player.gain(_initial_cost / 2);
+}
+
 void CBuyableTile::mortgage() {}
 void CBuyableTile::unmortgage() {}

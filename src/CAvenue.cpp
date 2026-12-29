@@ -114,3 +114,16 @@ void CAvenue::updateSprite() {
             }
       }
 }
+
+void CAvenue::downgrade(CPlayer& player) {
+      if (_house_count > 0) {
+            std::cout << *this << " : maison détruite.\n";
+            _house_count--;
+            player.gain(_house_cost / 2);
+      }
+      else {
+            std::cout << *this << " :  est maintenant libre de tout propriétaire.\n";
+	      _owner_id = -1;
+	      player.gain(_initial_cost / 2);
+      }
+}

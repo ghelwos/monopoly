@@ -7,6 +7,8 @@
 #include "CPlayer.hpp"
 #define TILE_SPRITE_SIZE 5
 
+enum EMovementStatus {arriving, leaving};
+
 class CTile {
 protected:
     std::string _name;
@@ -23,5 +25,8 @@ public:
     void makeMonopoly();
     void makeNotMonopoly();
     void checkMonopoly(const std::vector<std::shared_ptr<CTile>>& same_color_tiles);
-    void updateSprite(int player_id, int status);
+    void updateSprite(int player_id, EMovementStatus status);
+    virtual void downgrade(CPlayer& player);
+    bool isOwner(int player_id);
+    virtual void printInfos(); 
 };

@@ -137,17 +137,18 @@ int main(int argc, char *argv[])
     CGameManager game_manager(players, board, prison_position);
 
     // Start of the main loop
+    // TODO : handle auctions
     int player_turn = 0;
     int previous_turn = -1;
     for (int i = 0 ; i < num_players ; i++) {
-        game_manager.updateSpritePlayer(i, 0);
+        game_manager.updateSpritePlayer(i, arriving);
     }
 
     while (game_manager.howManyRemain() != 1) {
         std::array<int, 2> current_dice;
         if (game_manager.isPlayerInPrison(player_turn)) {
             game_manager.movePlayerToPrison(player_turn);
-            game_manager.updateSpritePlayer(player_turn, 0);
+            game_manager.updateSpritePlayer(player_turn, arriving);
             game_manager.playerSpendTurnInPrison(player_turn);
         }
         else {
@@ -158,17 +159,19 @@ int main(int argc, char *argv[])
             std::this_thread::sleep_for(std::chrono::milliseconds(2000));
             current_dice = game_manager.rollDicePlayer(player_turn);
             std::cout << current_dice[0] << " et " << current_dice[1] << ".\n";
-            game_manager.updateSpritePlayer(player_turn, 1);
+            game_manager.updateSpritePlayer(player_turn, leaving);
             game_manager.movePlayerForward(player_turn);
-            game_manager.updateSpritePlayer(player_turn, 0);
+            game_manager.updateSpritePlayer(player_turn, arriving);
             game_manager.printBoard();
             game_manager.playTurn(player_turn);
             game_manager.printPlayerMoney(player_turn);
             std::this_thread::sleep_for(std::chrono::milliseconds(2000));
         }
 
-        //Handling bankruptcy for all players.
+        // Handling bankruptcy for all players.
+        game_manager.checkBankruptcy();
 
+        // Handling monopoly statues of streets.
         game_manager.updateMonopolies();
 
         // Handling which player is going to play next.
@@ -176,7 +179,7 @@ int main(int argc, char *argv[])
         if (current_dice[0] == current_dice[1]) {
             if (player_turn == previous_turn) {
                 std::cout << "Deux doubles, allez en prison !!!\n";
-                game_manager.updateSpritePlayer(player_turn, 1);
+                game_manager.updateSpritePlayer(player_turn, leaving);
                 game_manager.movePlayerToPrison(player_turn);
                 game_manager.startPrisonTimerPlayer(player_turn);
                 plays_again = false;

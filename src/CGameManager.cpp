@@ -1,11 +1,12 @@
 #include "CGameManager.hpp"
 #include <iostream>
+#include <map>
 #define TILE_SPRITE_SIZE 5
 
 CGameManager::CGameManager(const std::vector<CPlayer>& players, const std::vector<std::shared_ptr<CTile>>& board, int prison_position) {  
     _players = players;
     _board = board;
-    _remainingPlayers.assign(_players.size(), 1);
+    _remainingPlayers.assign(_players.size(), remaining);
     _prison_position = prison_position;
     _player_positions.assign(_players.size(), 0);
 }
@@ -74,13 +75,22 @@ void CGameManager::printBoard() {
 }
 
 void CGameManager::eliminatePlayer(int player_id) {
-    _remainingPlayers[player_id] = 0;
+    std::cout << _players[player_id] << " est maintenant éliminé.\n";
+    _remainingPlayers[player_id] = eliminated;
+    for (int i = 0 ; i < _board.size() ; i++) {
+        if (_board[i]->isOwner(player_id)) {
+            do {
+                _board[i]->downgrade(_players[player_id]);
+            }
+            while (_board[i]->isOwner(player_id));
+        }
+    }
 }
 
 int CGameManager::howManyRemain() {
     int players_left = 0;
     for (int i = 0 ; i < _players.size() ; i++) {
-        if (_remainingPlayers[i] == 1) {
+        if (_remainingPlayers[i] == remaining) {
             players_left++;
         }
     }
@@ -115,7 +125,7 @@ void CGameManager::printPlayerTurn(int player_id) {
     std::cout << "Tour de : " <<  _players[player_id] << '\n';
 }
 
-void CGameManager::updateSpritePlayer(int player_id, int status) {
+void CGameManager::updateSpritePlayer(int player_id, EMovementStatus status) {
     _board[_player_positions[player_id]]->updateSprite(player_id, status);
 }
 
@@ -152,5 +162,45 @@ void CGameManager::updateMonopolies() {
 
     for (const auto& color_group : tiles_by_color) {
         color_group.second.front()->checkMonopoly(color_group.second);
+    }
+}
+
+void CGameManager::listPosessions(int player_id) {
+    for (int i = 0 ; i < _board.size() ; i++) {
+        if (_board[i]->isOwner(-1) != true) {
+            std::cout << i << " ";
+            _board[i]->printInfos();
+        }
+    }
+}
+
+void CGameManager::checkBankruptcy() {
+    for (int i = 0 ; i < _players.size() ; i++) {
+        if (_players[i].isBankrupt()) { // Start bankruptcy process
+            std::cout << _players[i] << ", vous êtes en banqueroute ! Votre solde actuel :\n";
+            _players[i].printMoney();
+            std::cout << "Voici vos possessions : \n";
+            listPosessions(i);
+            std::cout << "Laquelle voulez-vous vendre ? Entrez le numéro associé ou A pour abandonner.\n";
+            std::string answer;
+            do {
+                std::cin >> answer;
+                if (answer == "A") {
+                    eliminatePlayer(i);
+                }
+                else if (std::stoi(answer) >= 0 && std::stoi(answer) < _board.size()) {
+                    if (_board[std::stoi(answer)]->isOwner(i)) {
+                        _board[std::stoi(answer)]->downgrade(_players[i]);
+                    }
+                    else {
+                        std::cout << "Cette propriété ne vous appartient pas.\n";
+                    }
+                }
+                else {
+                    std::cout << "Veuillez entrer une réponse valide.\n";
+                }
+            }
+            while (_players[i].isBankrupt() && answer != "A");
+        }
     }
 }
