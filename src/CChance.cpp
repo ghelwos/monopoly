@@ -4,7 +4,7 @@ CChance::CChance() {
     _sprite[1] = "| ? |";
 }
 
-bool CChance::play(std::vector<CPlayer>& players, int player_id) {
-    // TODO
-    return false;
+EPlayResult CChance::play(std::vector<CPlayer>& players, int player_id) {
+    std::cout << "Case chance !\n";
+    return chance;
 }

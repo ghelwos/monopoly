@@ -8,7 +8,7 @@ CAvenue::CAvenue(const std::string& name, int initial_cost, const std::array<int
       _colour = color_group;
 }
 
-bool CAvenue::play(std::vector<CPlayer>& players, int player_id) {
+EPlayResult CAvenue::play(std::vector<CPlayer>& players, int player_id) {
       std::cout << "Vous êtes sur : " << *this << ".\n";
       if (_owner_id == -1) { // Tile is not owned by anybody
             std::cout << "Le prix d'achat est de :" << _initial_cost << " euros.\n";
@@ -22,10 +22,10 @@ bool CAvenue::play(std::vector<CPlayer>& players, int player_id) {
                               players[player_id].pay(_initial_cost);
                               _owner_id = player_id;
                               std::cout << "Propriété acquise !\n";
-                              return false;
+                              return nothing;
                         }
                         else if (answer == 'N') { // Player doesn't want to buy tile, need to start auction.
-                              return true;
+                              return launch_auction;
                         }
                         else {
                               std::cout << "Veuillez entrer une réponse valide. O/N\n";
@@ -35,7 +35,7 @@ bool CAvenue::play(std::vector<CPlayer>& players, int player_id) {
             }
             else { // Player doesn't have enough money, need to start auction
                   std::cout << "Vous n'avez pas assez d'argent pour acheter cette propriété.\n";
-                  return true;
+                  return launch_auction;
             }
       }
       else if (_owner_id == player_id) { // Tile belongs to this player
@@ -72,7 +72,7 @@ bool CAvenue::play(std::vector<CPlayer>& players, int player_id) {
             else {
                   std::cout << "Vous n'avez pas le monopole, vous ne pouvez pas construire sur cette case.\n";
             }
-            return false;
+            return nothing;
       }
       else { // Tile belongs to another player
             std::cout << "Cette case est la propriété de : " << players[player_id] << ".\n";
@@ -83,10 +83,10 @@ bool CAvenue::play(std::vector<CPlayer>& players, int player_id) {
             else {
                   players[player_id].pay(_rent_values[_house_count]);
                   players[_owner_id].gain(_rent_values[_house_count]);
-            return false;
+            return nothing;
       }
       }
-      return false;
+      return nothing;
 } 
 
 void CAvenue::updateSprite() {
@@ -172,5 +172,14 @@ void CAvenue::auction(std::vector<CPlayer>& players) {
             std::cout << players[current_buyer] << " remporte l'enchère !\n";
             _owner_id = current_buyer;
             players[current_buyer].pay(current_price);
+      }
+}
+
+int CAvenue::maintenanceCost(int house_fee, int hotel_fee){
+      if (_house_count == 5) {
+            return hotel_fee;
+      }
+      else {
+            return _house_count * house_fee;
       }
 }

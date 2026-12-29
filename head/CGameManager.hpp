@@ -3,6 +3,8 @@
 #include "CTile.hpp"
 #include <memory>
 #include <vector>
+#define CHANCE_CARDS 13
+#define COMMUNITY_CARDS 15
 
 enum EPlayerStatus {remaining, eliminated};
 
@@ -15,13 +17,16 @@ private:
     int _prison_position;
     int _board_size;
     int _nb_players;
+    void payForMaintenance(int player_id, int house_fee, int hotel_fee);
+    void movePlayerToRandomAvenue(int player_id);
+    void movePlayerBackwards(int player_id, int tiles);
 public:
     CGameManager(const std::vector<CPlayer>& players, const std::vector<std::shared_ptr<CTile>>& board, int prison_position);
     void printBoard();
     void eliminatePlayer(int player_id);
-    bool playTurn(int player_id); // Plays player on tile, returns true if need to auction said tile.
+    EPlayResult playTurn(int player_id); // Plays player on tile.
     int howManyRemain();
-    void printPlayerMoney(int player_id); // DEBUG FONCTION, PUT IN COMMENT
+    void printPlayerMoney(int player_id);
     std::array<int, 2> rollDicePlayer(int player_id);
     bool isPlayerInPrison(int player_id);
     void playerSpendTurnInPrison(int player_id);
@@ -38,4 +43,6 @@ public:
     bool hasPlayerMortgages(int player_id);
     void handleMortgages(int player_id);
     void printPlayerMortgages(int player_id);
+    void chanceCardForPlayer(int player_id);
+    void communityChestForPlayer(int player_id);
 };

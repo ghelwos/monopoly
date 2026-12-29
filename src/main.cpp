@@ -166,8 +166,15 @@ int main(int argc, char *argv[])
             game_manager.updateSpritePlayer(player_turn, arriving);
             game_manager.printBoard();
 
-            if (game_manager.playTurn(player_turn)){
+            EPlayResult additional_instruction = game_manager.playTurn(player_turn);
+            if (additional_instruction == launch_auction){
                 game_manager.auctionTilePlayer(player_turn);
+            }
+            else if (additional_instruction == chance) {
+                game_manager.chanceCardForPlayer(player_turn);
+            }
+            else if (additional_instruction == community_chest) {
+
             }
 
             game_manager.printPlayerMoney(player_turn);

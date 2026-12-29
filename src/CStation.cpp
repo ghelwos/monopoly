@@ -6,7 +6,7 @@ CStation::CStation(const std::string& name, int initial_cost, const std::array<i
       _sprite[1]= "|STA|";
 }
 
-bool CStation::play(std::vector<CPlayer>& players, int player_id) {
+EPlayResult CStation::play(std::vector<CPlayer>& players, int player_id) {
     std::cout << "Vous êtes sur : " << *this << ".\n";
     if (_owner_id == -1) { // This tile is not owned by anybody
         std::cout << "Cette case n'appartient à personne.\n";
@@ -21,10 +21,10 @@ bool CStation::play(std::vector<CPlayer>& players, int player_id) {
                     players[player_id].addStation();
                     _owner_id = player_id;
                     std::cout << "Propriété acquise !\n";
-                    return false;
+                    return nothing;
                 }
                 else if (answer == 'N') { // Player doesn't want to buy tile, need to start auction
-                    return true;
+                    return launch_auction;
                 }
                 else {
                     std::cout << "Veuillez entrer une réponse valide. O/N\n";
@@ -34,20 +34,20 @@ bool CStation::play(std::vector<CPlayer>& players, int player_id) {
         }
         else { // Player doesn't have enough money, need to start auction
             std::cout << "Vous n'avez pas d'argent pour acheter cette propriété.\n";
-            return true;
+            return launch_auction;
         }
     }
     else if (_owner_id == player_id) { // Tile belongs to this player
         std::cout << "Cette case vous appartient.\n";
-        return false;
+        return nothing;
     }
     else { // Tile belongs to another player
         std::cout << "Cette case est la propriété de : " << players[player_id] << ".\n";
         players[player_id].pay(players[_owner_id].returnStationsRent(_rent_values));
         players[_owner_id].gain(players[_owner_id].returnStationsRent(_rent_values));
-        return false;
+        return nothing;
     }
-    return false;
+    return nothing;
 }
 
 void CStation::downgrade(CPlayer& player) {

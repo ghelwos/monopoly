@@ -107,3 +107,8 @@ bool CTile::buyBack(CPlayer& player) {
     std::cout << "Absolument impossible, il doit y avoir une erreur. Tour du joueur : " << player << ".\n";
     return false;
 }
+
+int CTile::maintenanceCost(int house_fee, int hotel_fee) {
+    std::cout << "Absolument impossible, il doit y avoir une erreur. Tour du joueur : " << house_fee << " " << hotel_fee << ".\n";
+    return 0;
+}

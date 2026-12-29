@@ -4,8 +4,8 @@ CGTPrison::CGTPrison() {
     _sprite[1] = "|!!!|";
 }
 
-bool CGTPrison::play(std::vector<CPlayer>& players, int player_id) {
+EPlayResult CGTPrison::play(std::vector<CPlayer>& players, int player_id) {
     std::cout << players[player_id] << ", allez en prison !\n";
     players[player_id].startPrisonTimer();
-    return false;
+    return nothing;
 }

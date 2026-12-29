@@ -141,3 +141,7 @@ void CPlayer::printMoney() {
 bool CPlayer::isBankrupt() {
     return _money < 0;
 }
+
+void CPlayer::gainGetOutJailCard() {
+    _get_out_of_jail_cards++;
+}

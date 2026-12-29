@@ -36,4 +36,5 @@ public:
     bool isBankrupt();
     friend std::ostream& operator<<(std::ostream& out, const CPlayer& player);
     void printMoney();
+    void gainGetOutJailCard();
 };

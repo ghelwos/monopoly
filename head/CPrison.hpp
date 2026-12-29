@@ -8,5 +8,5 @@ private:
     std::vector<int> _remaining_turns_in_prison; // number of turns remaining for each player in prison, -1 if not in prison
 public:
     CPrison(int prison_fee);
-    bool play(std::vector<CPlayer>& players, int player_id) override;
+    EPlayResult play(std::vector<CPlayer>& players, int player_id) override;
 };

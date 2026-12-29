@@ -99,7 +99,7 @@ int CGameManager::howManyRemain() {
     return players_left;
 }
 
-bool CGameManager::playTurn(int player_id) {
+EPlayResult CGameManager::playTurn(int player_id) {
     return _board[_player_positions[player_id]]->play(_players, player_id);
 }
 
@@ -250,10 +250,265 @@ void CGameManager::handleMortgages(int player_id) {
     }
 }
 
+void CGameManager::payForMaintenance(int player_id, int house_fee, int hotel_fee) {
+    int total = 0;
+
+    for (const auto& tile : _board) {
+        if (tile->isOwner(player_id)) {
+            total += tile->maintenanceCost(house_fee, hotel_fee);
+        }
+    }
+
+    std::cout << "Vous payez " << total << " euros de frais d'entretien.\n";
+    _players[player_id].pay(total);
+}
+
 void CGameManager::printPlayerMortgages(int player_id) {
     for (int i = 0 ; i < _board_size ; i++) {
         if (_board[i]->isOwner(player_id) && _board[i]->isMortgaged()) {
             _board[i]->printInfos();
+        }
+    }
+}
+
+void CGameManager::chanceCardForPlayer(int player_id) {
+    static std::mt19937 g{std::random_device{}()};
+    int chance_card_draw = std::uniform_int_distribution<>{0, CHANCE_CARDS}(g);
+    switch(chance_card_draw) {
+        case 0: {
+            std::cout << "Avancez jusqu'à la case départ. Touchez un salaire\n";
+            _player_positions[player_id] = 0;
+            playTurn(player_id);
+            break;
+        }
+        case 1: {
+            std::cout << "Rendez-vous vers une rue aléatoire !\n";
+            movePlayerToRandomAvenue(player_id);
+            break;
+        }
+        case 2: {
+            std::cout << "Vous avancez vers une case aléatoire...\n";
+            _players[player_id].rollDices();
+            movePlayerForward(player_id);
+            break;
+        }
+        case 3: {
+            std::cout << "Reculez de trois cases.\n";
+            movePlayerBackwards(player_id, 3);
+            break;
+        }
+        case 4: {
+            std::cout << "Allez en prison. Rendez-vous directement à la prison. Ne passez pas par la case départ, ne gagnez aucun salaire.\n";
+            movePlayerToPrison(player_id);
+            startPrisonTimerPlayer(player_id);
+            break;
+        }
+        case 5: {
+            std::cout << "Vous êtes libéré de prison. Cette carte peut être conservée jusqu'à ce qu'elle soit utilisée ou vendue.\n";
+            _players[player_id].gainGetOutJailCard();
+            break;
+        }
+        case 6 : {
+            std::cout << "Vous êtes imposé pour les réparations de voirie à raison de 40 euros par maison et 115 euros par hôtel.\n";
+            payForMaintenance(player_id, 40, 115);
+            break;
+        }
+        case 7: {
+            std::cout << "Faites des réparations dans toutes vos maisons. Versez pour chaque maison 25 euros, et pour chaque hôtel 100 euros.\n";
+            payForMaintenance(player_id, 25, 100);
+            break;
+        }
+        case 8: {
+            std::cout << "Amende pour excès de vitesse : payez 15 euros.\n";
+            _players[player_id].pay(15);
+            break;
+        }
+        case 9: {
+            std::cout << "Amende pour ivresse : payez 20 euros.\n";
+            _players[player_id].pay(20);
+            break;
+        }
+        case 10: {
+            std::cout << "Payez pour frais de scolarité : euros.\n";
+            _players[player_id].pay(150);
+            break;
+        }
+        case 11: {
+            std::cout << "La banque vous verse un dividende de 50 euros.\n";
+            _players[player_id].gain(50);
+            break;
+        }
+        case 12: {
+            std::cout << "Votre immeuble et votre prêt rapportent : touchez 150 euros.\n";
+            _players[player_id].gain(150);
+            break;
+        }
+        case 13: {
+            std::cout << "Vous avez gagné le prix des mots croisés : recevez 100 euros.\n";
+            _players[player_id].gain(100);
+            break;
+        }
+        default: {
+            std::cout << "Bizarre.\n";
+            break;
+        }
+    }
+}
+
+void CGameManager::movePlayerToRandomAvenue(int player_id) {
+    static std::mt19937 g{std::random_device{}()};
+    std::array<int, 3> white_arr = {255, 255, 255};
+    int random_position;
+    do {
+        random_position = std::uniform_int_distribution<>{0, _board_size - 1}(g);
+    }
+    while (_board[random_position]->return_rgb() == white_arr);
+
+    _player_positions[player_id] = random_position;
+
+    EPlayResult additional_instruction = playTurn(player_id);
+    if (additional_instruction == launch_auction){
+            auctionTilePlayer(player_id);
+    }
+    else if (additional_instruction == chance) {
+        chanceCardForPlayer(player_id);
+    }
+    else if (additional_instruction == community_chest) {
+        communityChestForPlayer(player_id);
+    }
+
+    printPlayerMoney(player_id);
+}
+
+void CGameManager::movePlayerBackwards(int player_id, int tiles) {
+    int destination = _player_positions[player_id] - tiles;
+
+    if (destination < 0) {
+        _player_positions[player_id] = 0;
+        playTurn(player_id);
+    }
+
+    _player_positions[player_id] = _board_size - 1 + destination;
+
+    EPlayResult additional_instruction = playTurn(player_id);
+    if (additional_instruction == launch_auction){
+            auctionTilePlayer(player_id);
+    }
+    else if (additional_instruction == chance) {
+        chanceCardForPlayer(player_id);
+    }
+    else if (additional_instruction == community_chest) {
+        communityChestForPlayer(player_id);
+    }
+
+    printPlayerMoney(player_id);
+}
+
+void CGameManager::communityChestForPlayer(int player_id) {
+    static std::mt19937 g{std::random_device{}()};
+    int community_card_draw = std::uniform_int_distribution<>{0, COMMUNITY_CARDS}(g);
+    switch(community_card_draw) {
+        case 0: {
+            std::cout << "Placez vous sur la case départ. Touchez un salaire\n";
+            _player_positions[player_id] = 0;
+            playTurn(player_id);
+            break;
+        }
+        case 1: {
+            std::cout << "Retournez à la première case.\n";
+            _player_positions[player_id] = 1;
+            EPlayResult additional_instruction = playTurn(player_id);
+            if (additional_instruction == launch_auction){
+                auctionTilePlayer(player_id);
+            }
+            else if (additional_instruction == chance) {
+                chanceCardForPlayer(player_id);
+            }
+            else if (additional_instruction == community_chest) {
+                communityChestForPlayer(player_id);
+            }
+            printPlayerMoney(player_id);
+            break;
+        }
+        case 2: {
+            std::cout << "Aller en prison. Rendez-vous directement à la prison. Ne passez pas par la case départ, ne gagnez aucun salaire.\n";
+            movePlayerToPrison(player_id);
+            startPrisonTimerPlayer(player_id);
+            break;
+        }
+        case 3: {
+            std::cout << "Vous êtes libéré de prison. Cette carte peut être conservée jusqu'à ce qu'elle soit utilisée ou vendue.\n";
+            _players[player_id].gainGetOutJailCard();
+            break;
+        }
+        case 4: {
+            std::cout << "Erreur de la banque en votre faveur : recevez 200 euros.\n";
+            _players[player_id].gain(200);
+            break;
+        }
+        case 5: {
+            std::cout << "Recevez votre revenu annuel : 100 euros.\n";
+            _players[player_id].gain(100);
+            break;
+        }
+        case 6: {
+            std::cout << "Héritage : vous touchez 100 euros.\n";
+            _players[player_id].gain(100);
+            break;
+        }
+        case 7: {
+            std::cout << "La vente de votre stock vous rapporte 50 euros.\n";
+            _players[player_id].gain(50);
+            break;
+        }
+        case 8: {
+            std::cout << "Intérêts sur l'emprunt à 7% : recevez 25 euros.\n";
+            _players[player_id].gain(25);
+            break;
+        }
+        case 9: {
+            std::cout << "Les contributions vous remboursent 20 euros.\n";
+            _players[player_id].gain(20);
+            break;
+        }
+        case 10: {
+            std::cout << "C'est votre anniversaire ! Chaque joueur vous donne 10 euros.\n";
+            for (int i = 0 ; i < _nb_players ; i++) {
+                if (isPlayerEliminated(i) == false && i != player_id) {
+                    _players[i].pay(10);
+                    _players[player_id].gain(10);
+                }
+            }
+            break;
+        }
+        case 11: {
+            std::cout << "Vous avez gagné le 2e Prix de Beauté : recevez 10 euros.\n";
+            _players[player_id].gain(20);
+            break;
+        }
+        case 12: {
+            std::cout << "Payez votre Police d'Assurance : 50 euros.\n";
+            _players[player_id].pay(50);
+            break;
+        }
+        case 13: {
+            std::cout << "Payez la note du médecin : 50 euros.\n";
+            _players[player_id].pay(50);
+            break;
+        }
+        case 14: {
+            std::cout << "Payez une amende de 10 euros ou bien tirez une carte CHANCE.\n";
+            // TODO
+            break;
+        }
+        case 15: {
+            std::cout << "Rendez-vous à la gare la plus proche. Si vous passez par la case départ, recevez un salaire.\n";
+            // TODO
+            break;
+        }
+        default: {
+            std::cout << "Bizarre.\n";
+            break;
         }
     }
 }

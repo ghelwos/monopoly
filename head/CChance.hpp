@@ -4,5 +4,5 @@
 class CChance : public CTile {
 public:
     CChance();
-    bool play(std::vector<CPlayer>& players, int player_id) override;
+    EPlayResult play(std::vector<CPlayer>& players, int player_id) override;
 };

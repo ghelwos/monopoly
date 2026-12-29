@@ -5,8 +5,8 @@ CStart::CStart(int salary) {
     _sprite[1] = "|<--|";
 }
 
-bool CStart::play(std::vector<CPlayer>& players, int player_id) {
+EPlayResult CStart::play(std::vector<CPlayer>& players, int player_id) {
     std::cout << "Vous voilà sur la case départ ! Perçevez un merveilleux salaire !\n";
     players[player_id].gain(_salary);
-    return false;
+    return nothing;
 }
