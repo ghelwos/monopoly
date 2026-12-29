@@ -29,7 +29,7 @@ public:
     virtual void downgrade(CPlayer& player);
     bool isOwner(int player_id);
     virtual void printInfos(); 
-    virtual void auction();
+    virtual void auction(std::vector<CPlayer>& players);
     virtual bool isMortgaged();
     virtual bool buyBack(CPlayer& player);
 };

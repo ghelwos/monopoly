@@ -7,4 +7,5 @@ public:
     CCompany(const std::string& name, int initial_cost, std::array<int, 2> rent_values, int mortgage_value);
     bool play(std::vector<CPlayer>& players, int player_id) override;
     void downgrade(CPlayer& player) override;
+    void auction(std::vector<CPlayer>& players) override;
 };

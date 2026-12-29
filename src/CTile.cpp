@@ -94,7 +94,7 @@ void CTile::downgrade(CPlayer& player) {
     std::cout << "Absolument impossible, il doit y avoir une erreur.\n";
 }
 
-void CTile::auction() {
+void CTile::auction(std::vector<CPlayer>& players) {
     std::cout << "Absolument impossible, il doit y avoir une erreur.\n";
 }
 

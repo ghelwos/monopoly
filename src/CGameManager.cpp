@@ -206,7 +206,7 @@ void CGameManager::checkBankruptcy() {
 }
 
 void CGameManager::auctionTilePlayer(int player_id) {
-    _board[_player_positions[player_id]]->auction();
+    _board[_player_positions[player_id]]->auction(_players);
 }
 
 bool CGameManager::hasPlayerMortgages(int player_id) {

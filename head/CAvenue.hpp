@@ -11,4 +11,5 @@ public:
     bool play(std::vector<CPlayer>& players, int player_id) override; // Returns 1 if auction needed, 0 if not.
     void updateSprite();
     void downgrade(CPlayer& player) override;
+    void auction(std::vector<CPlayer>& players) override;
 };

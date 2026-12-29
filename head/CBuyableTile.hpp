@@ -11,7 +11,7 @@ public:
     void mortgage();
     int unmortgage(); // Unmortgages property and returns value that should be earned by the player.
     void printInfos() override;
-    bool isMortgaged();
+    bool isMortgaged() override;
     virtual void downgrade(CPlayer& player) override;
     bool buyBack(CPlayer& player) override;
 };
