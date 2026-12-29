@@ -181,7 +181,7 @@ int main(int argc, char *argv[])
         game_manager.updateMonopolies();
 
         // Handling which player is going to play next.
-        bool plays_again;
+        bool plays_again = false;
         if (current_dice[0] == current_dice[1]) {
             if (player_turn == previous_turn) {
                 std::cout << "Deux doubles, allez en prison !!!\n";

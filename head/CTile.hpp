@@ -32,4 +32,5 @@ public:
     virtual void auction(std::vector<CPlayer>& players);
     virtual bool isMortgaged();
     virtual bool buyBack(CPlayer& player);
+    virtual ~CTile() = default;
 };

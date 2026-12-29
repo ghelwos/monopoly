@@ -91,11 +91,11 @@ void CTile::printInfos() {
 }
 
 void CTile::downgrade(CPlayer& player) {
-    std::cout << "Absolument impossible, il doit y avoir une erreur.\n";
+    std::cout << "Absolument impossible, il doit y avoir une erreur. Tour du joueur : " << player << ".\n";
 }
 
 void CTile::auction(std::vector<CPlayer>& players) {
-    std::cout << "Absolument impossible, il doit y avoir une erreur.\n";
+    std::cout << "Absolument impossible, il doit y avoir une erreur. Tour du joueur : " << players[0] << ".\n";
 }
 
 bool CTile::isMortgaged() {
@@ -104,6 +104,6 @@ bool CTile::isMortgaged() {
 }
 
 bool CTile::buyBack(CPlayer& player) {
-    std::cout << "Absolument impossible, il doit y avoir une erreur.\n";
+    std::cout << "Absolument impossible, il doit y avoir une erreur. Tour du joueur : " << player << ".\n";
     return false;
 }

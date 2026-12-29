@@ -1,6 +1,6 @@
 #include "CCompany.hpp"
 
-CCompany::CCompany(const std::string& name, int initial_cost, std::array<int, 2> rent_values, int mortgage_value) : CBuyableTile(initial_cost, name, -1, mortgage_value), _rent_values(rent_values) {
+CCompany::CCompany(const std::string& name, int initial_cost, std::array<int, 2> rent_values, int mortgage_value) : CBuyableTile(initial_cost, name, mortgage_value), _rent_values(rent_values) {
     _sprite[1] = "|CMP|";
 }
 
@@ -45,6 +45,7 @@ bool CCompany::play(std::vector<CPlayer>& players, int player_id) {
         players[_owner_id].gain(players[_owner_id].returnCompaniesRent(_rent_values, players[player_id].getLastRollTotal()));
         return false;
     }
+    return false;
 }
 
 void CCompany::downgrade(CPlayer& player) {
@@ -69,7 +70,7 @@ void CCompany::auction(std::vector<CPlayer>& players) {
 	std::cout << "Est-ce qu'un joueur veut (sur)enchérir ? Entrez l'identifiant, N si personne.\n";
 	do {
             std::cout << "Prix actuel de l'enchère : " << current_price << " euros.\n";
-		if (std::stoi(answer) >= 0 && std::stoi(answer) < players.size()) {
+		if (std::stoi(answer) >= 0 && std::stoi(answer) < static_cast<int>(players.size())) {
                   std::cout << players[std::stoi(answer)] << ", combien est-ce que vous enchérissez ?\n";
                   int offer;
                   std::cin >> offer;
