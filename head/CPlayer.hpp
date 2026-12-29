@@ -34,5 +34,5 @@ public:
     void spendTurnInPrison();
     bool isInPrison();
     friend std::ostream& operator<<(std::ostream& out, const CPlayer& player);
-    void printMoney(); // DEBUG FUNCTION, PUT IN COMMENT
+    void printMoney();
 };

@@ -135,3 +135,22 @@ void CGameManager::movePlayerForward(int player_id) {
 bool CGameManager::isPlayerEliminated(int player_id) {
     return (_remainingPlayers[player_id] == 0);
 }
+
+void CGameManager::startPrisonTimerPlayer(int player_id) {
+    _players[player_id].startPrisonTimer();
+}
+
+void CGameManager::updateMonopolies() {
+    const std::array<int, 3> white_rgb = {255, 255, 255};
+    std::map<std::array<int, 3>, std::vector<std::shared_ptr<CTile>>> tiles_by_color;
+    for (const auto& tile : _board) {
+        const auto color = tile->return_rgb();
+        if (color != white_rgb) {
+            tiles_by_color[color].push_back(tile);
+        }
+    }
+
+    for (const auto& color_group : tiles_by_color) {
+        color_group.second.front()->checkMonopoly(color_group.second);
+    }
+}

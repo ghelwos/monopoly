@@ -138,11 +138,13 @@ int main(int argc, char *argv[])
 
     // Start of the main loop
     int player_turn = 0;
+    int previous_turn = -1;
     for (int i = 0 ; i < num_players ; i++) {
         game_manager.updateSpritePlayer(i, 0);
     }
 
     while (game_manager.howManyRemain() != 1) {
+        std::array<int, 2> current_dice;
         if (game_manager.isPlayerInPrison(player_turn)) {
             game_manager.movePlayerToPrison(player_turn);
             game_manager.updateSpritePlayer(player_turn, 0);
@@ -154,7 +156,7 @@ int main(int argc, char *argv[])
             game_manager.printPlayerMoney(player_turn);
             std::cout << "On lance les dés !\n";
             std::this_thread::sleep_for(std::chrono::milliseconds(2000));
-            std::array<int, 2> current_dice = game_manager.rollDicePlayer(player_turn);
+            current_dice = game_manager.rollDicePlayer(player_turn);
             std::cout << current_dice[0] << " et " << current_dice[1] << ".\n";
             game_manager.updateSpritePlayer(player_turn, 1);
             game_manager.movePlayerForward(player_turn);
@@ -165,49 +167,36 @@ int main(int argc, char *argv[])
             std::this_thread::sleep_for(std::chrono::milliseconds(2000));
         }
 
+        //Handling bankruptcy for all players.
+
+        game_manager.updateMonopolies();
+
         // Handling which player is going to play next.
-        if (game_manager.howManyRemain() > 1) {
-        do {
-            player_turn = (player_turn + 1) % num_players;
-        } 
-        while (game_manager.isPlayerEliminated(player_turn));
-}
-    }
-
-
-    // DEBUG LOOP
-    /*
-    std::vector<std::shared_ptr<CTile>> debug_board;
-
-    CTax *tile = new CTax(200);
-    debug_board.push_back(std::shared_ptr<CTile>(tile));
-
-    std::vector<CPlayer> debug_players;
-
-    for (int i = 0; i < 2; i++)
-    {
-        std::cout << "Nom du joueur [DEBUG]" << i << " : ";
-        std::string player_name;
-        std::cin >> player_name;
-        CPlayer player(player_name, 8000);
-        debug_players.push_back(player);
-    }
-
-    CGameManager debug_gm(debug_players, debug_board);
-
-    int player_turn = 0;
-    while(true) {
-        debug_gm.playTile(player_turn, 0);
-        debug_gm.printPlayerMoney(player_turn);
-
-        if (player_turn == 0) {
-            player_turn = 1;
+        bool plays_again;
+        if (current_dice[0] == current_dice[1]) {
+            if (player_turn == previous_turn) {
+                std::cout << "Deux doubles, allez en prison !!!\n";
+                game_manager.updateSpritePlayer(player_turn, 1);
+                game_manager.movePlayerToPrison(player_turn);
+                game_manager.startPrisonTimerPlayer(player_turn);
+                plays_again = false;
+            }
+            else {
+                std::cout << "Quelle chance, vous rejouez !\n";
+                plays_again = true;
+            }
+        }
+        if (plays_again == true) {
+            previous_turn = player_turn;
         }
         else {
-            player_turn = 0;
+            if (game_manager.howManyRemain() > 1) {
+                previous_turn = player_turn;
+                do {
+                    player_turn = (player_turn + 1) % num_players;
+                } 
+                while (game_manager.isPlayerEliminated(player_turn));
+            }
         }
-
-        std::cout << std::endl;
     }
-    */
 }

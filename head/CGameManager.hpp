@@ -3,6 +3,7 @@
 #include "CTile.hpp"
 #include <memory>
 #include <vector>
+#include <map>
 
 class CGameManager {
 private:
@@ -26,4 +27,6 @@ public:
     void updateSpritePlayer(int player_id, int status); // Updates tile sprite depending on player_id and status (0 : arriving, 1 : leaving)
     void movePlayerForward(int player_id);
     bool isPlayerEliminated(int player_id);
+    void startPrisonTimerPlayer(int player_id);
+    void updateMonopolies();
 };

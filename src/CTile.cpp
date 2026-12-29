@@ -67,3 +67,17 @@ void CTile::updateSprite(int player_id, int status) {
         _sprite[i][j] = ' ';
     }
 }
+
+void CTile::checkMonopoly(const std::vector<std::shared_ptr<CTile>>& same_color_tiles) {
+    bool should_be = _colour != "#FFFFFF" && _owner_id != -1;
+    for (const auto& tile : same_color_tiles) {
+        if (tile->_owner_id == -1 || tile->_owner_id != _owner_id) {
+            should_be = false;
+        }
+    }
+
+    _is_monopoly = should_be;
+    for (const auto& tile : same_color_tiles) {
+        tile->_is_monopoly = should_be;
+    }
+}

@@ -2,6 +2,7 @@
 #include <string>
 #include <array>
 #include <vector>
+#include <memory>
 #include <iostream>
 #include "CPlayer.hpp"
 #define TILE_SPRITE_SIZE 5
@@ -21,5 +22,6 @@ public:
     virtual bool play(std::vector<CPlayer>& players, int player_id) = 0; // Returns 1 if auction needed, 0 if not.
     void makeMonopoly();
     void makeNotMonopoly();
+    void checkMonopoly(const std::vector<std::shared_ptr<CTile>>& same_color_tiles);
     void updateSprite(int player_id, int status);
 };
