@@ -496,16 +496,6 @@ void CGameManager::communityChestForPlayer(int player_id) {
             _players[player_id].pay(50);
             break;
         }
-        case 14: {
-            std::cout << "Payez une amende de 10 euros ou bien tirez une carte CHANCE.\n";
-            // TODO
-            break;
-        }
-        case 15: {
-            std::cout << "Rendez-vous à la gare la plus proche. Si vous passez par la case départ, recevez un salaire.\n";
-            // TODO
-            break;
-        }
         default: {
             std::cout << "Bizarre.\n";
             break;
