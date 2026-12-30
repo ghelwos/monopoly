@@ -150,6 +150,7 @@ int main(int argc, char *argv[])
     }
 
     while (game_manager.howManyRemain() != 1) {
+        std::string user_input;
         std::array<int, 2> current_dice = {0, 0};
         bool rolled_dice = false;
         if (game_manager.isPlayerInPrison(player_turn)) {
@@ -160,7 +161,7 @@ int main(int argc, char *argv[])
             game_manager.updateSpritePlayer(player_turn, arriving);
             game_manager.playerSpendTurnInPrison(player_turn);
             std::cout << "Appuyez sur n'importe quelle touche pour continuer...\n";
-            std::cin;
+            std::cin >> user_input;
         }
         else {
             std::cout << "\x1B[2J\x1B[H" << std::flush;
@@ -192,7 +193,7 @@ int main(int argc, char *argv[])
 
             game_manager.printPlayerMoney(player_turn);
             std::cout << "Appuyez sur n'importe quelle touche pour continuer...\n";
-            std::cin;
+            std::cin >> user_input;
         }
 
         // Handling bankruptcy for all players.

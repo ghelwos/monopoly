@@ -42,7 +42,7 @@ EPlayResult CStation::play(std::vector<CPlayer>& players, int player_id) {
         return nothing;
     }
     else { // Tile belongs to another player
-        std::cout << "Cette case est la propriété de : " << players[player_id] << ".\n";
+        std::cout << "Cette case est la propriété de : " << players[_owner_id] << ".\n";
         players[player_id].pay(players[_owner_id].returnStationsRent(_rent_values));
         players[_owner_id].gain(players[_owner_id].returnStationsRent(_rent_values));
         return nothing;

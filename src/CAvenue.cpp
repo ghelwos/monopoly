@@ -75,7 +75,7 @@ EPlayResult CAvenue::play(std::vector<CPlayer>& players, int player_id) {
             return nothing;
       }
       else { // Tile belongs to another player
-            std::cout << "Cette case est la propriété de : " << players[player_id] << ".\n";
+            std::cout << "Cette case est la propriété de : " << players[_owner_id] << ".\n";
             if (_is_monopoly) {
                   players[player_id].pay(_rent_values[_house_count] * 2);
                   players[_owner_id].gain(_rent_values[_house_count] * 2);
