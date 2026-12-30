@@ -122,7 +122,13 @@ int main(int argc, char *argv[])
     // Initializing players
     std::cout << "Combien de joueurs ? (2-6)" << std::endl;
     int num_players;
-    std::cin >> num_players;
+    do {
+        std::cin >> num_players;
+        if (num_players < 2 || num_players > 6) {
+            std::cout << "Veuillez entrer un nombre valide.\n";
+        }
+    }
+    while (num_players < 2 || num_players > 6);
 
     std::vector<CPlayer> players;
     for (int i = 0; i < num_players; i++) {
@@ -144,11 +150,16 @@ int main(int argc, char *argv[])
     }
 
     while (game_manager.howManyRemain() != 1) {
-        std::array<int, 2> current_dice;
+        std::array<int, 2> current_dice = {0, 0};
+        bool rolled_dice = false;
         if (game_manager.isPlayerInPrison(player_turn)) {
+            std::cout << "\x1B[2J\x1B[H" << std::flush;
+            game_manager.printPlayerTurn(player_turn);
+            game_manager.printPlayerMoney(player_turn);
             game_manager.movePlayerToPrison(player_turn);
             game_manager.updateSpritePlayer(player_turn, arriving);
             game_manager.playerSpendTurnInPrison(player_turn);
+            std::this_thread::sleep_for(std::chrono::milliseconds(2000));
         }
         else {
             std::cout << "\x1B[2J\x1B[H" << std::flush;
@@ -160,6 +171,7 @@ int main(int argc, char *argv[])
             std::cout << "On lance les dés !\n";
             std::this_thread::sleep_for(std::chrono::milliseconds(2000));
             current_dice = game_manager.rollDicePlayer(player_turn);
+            rolled_dice = true;
             std::cout << current_dice[0] << " et " << current_dice[1] << ".\n";
             game_manager.updateSpritePlayer(player_turn, leaving);
             game_manager.movePlayerForward(player_turn);
@@ -174,7 +186,7 @@ int main(int argc, char *argv[])
                 game_manager.chanceCardForPlayer(player_turn);
             }
             else if (additional_instruction == community_chest) {
-
+                game_manager.communityChestForPlayer(player_turn);
             }
 
             game_manager.printPlayerMoney(player_turn);
@@ -189,7 +201,7 @@ int main(int argc, char *argv[])
 
         // Handling which player is going to play next.
         bool plays_again = false;
-        if (current_dice[0] == current_dice[1]) {
+        if (rolled_dice && current_dice[0] == current_dice[1]) {
             if (player_turn == previous_turn) {
                 std::cout << "Deux doubles, allez en prison !!!\n";
                 game_manager.updateSpritePlayer(player_turn, leaving);

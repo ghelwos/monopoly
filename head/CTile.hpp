@@ -13,7 +13,7 @@ enum EPlayResult {nothing, launch_auction, chance, community_chest};
 class CTile {
 protected:
     std::string _name;
-    int _owner_id; // -1 if no owner
+    int _owner_id = -1; // -1 if no owner
     std::array<std::string, TILE_SPRITE_SIZE> _sprite = {"+---+", "|   |", "|   |", "|   |", "+---+"};
     std::string _colour = "#FFFFFF";
     bool _is_monopoly;

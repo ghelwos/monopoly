@@ -145,7 +145,7 @@ void CGameManager::movePlayerForward(int player_id) {
 }
 
 bool CGameManager::isPlayerEliminated(int player_id) {
-    return (_remainingPlayers[player_id] == 0);
+    return _remainingPlayers[player_id] == eliminated;
 }
 
 void CGameManager::startPrisonTimerPlayer(int player_id) {
@@ -178,7 +178,7 @@ void CGameManager::listPosessions(int player_id) {
 
 void CGameManager::checkBankruptcy() {
     for (int i = 0 ; i < _nb_players ; i++) {
-        if (_players[i].isBankrupt()) { // Start bankruptcy process
+        if (_players[i].isBankrupt() && _remainingPlayers[i] != eliminated) { // Start bankruptcy process
             std::cout << _players[i] << ", vous êtes en banqueroute ! Votre solde actuel :\n";
             _players[i].printMoney();
             std::cout << "Voici vos possessions : \n";

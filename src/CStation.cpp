@@ -68,38 +68,44 @@ void CStation::auction(std::vector<CPlayer>& players) {
 	std::cout << "Prix d'entrée : " << _initial_cost << " euros.\n";
 	int current_price = _initial_cost;
 	int current_buyer = -1;
-	std::string answer;
-	std::cout << "Est-ce qu'un joueur veut (sur)enchérir ? Entrez l'identifiant, N si personne.\n";
+	int answer;
+	std::cout << "Est-ce qu'un joueur veut (sur)enchérir ? Entrez l'identifiant, -1 si personne.\n";
 	do {
-            std::cout << "Prix actuel de l'enchère : " << current_price << " euros.\n";
-		if (std::stoi(answer) >= 0 && std::stoi(answer) < static_cast<int>(players.size())) {
-                  std::cout << players[std::stoi(answer)] << ", combien est-ce que vous enchérissez ?\n";
-                  int offer;
-                  std::cin >> offer;
-                  if (offer > current_price) {
-                        if (players[std::stoi(answer)].hasEnoughMoney(offer)) {
-                              std::cout << "Nouvelle offre prise en compte !\n";
-                              current_price = offer;
-                              current_buyer = std::stoi(answer);
-                        }
-                        else {
-                              std::cout << "Vous n'avez pas les fonds nécessaires pour cette offre...\n";
-                        }
-                  }
-                  else {
-                        std::cout << "L'offre doit-être supérieure à l'enchère en cours...\n";
-                  }
+        std::cout << "Prix actuel de l'enchère : " << current_price << " euros.\n";
+        std::cin >> answer;
+		if (answer >= 0 && answer < static_cast<int>(players.size())) {
+            std::cout << players[answer] << ", combien est-ce que vous enchérissez ?\n";
+            int offer;
+            std::cin >> offer;
+            if (offer > current_price) {
+                if (players[answer].hasEnoughMoney(offer)) {
+                    std::cout << "Nouvelle offre prise en compte !\n";
+                    current_price = offer;
+                    current_buyer = answer;
+                }
+                else {
+                    std::cout << "Vous n'avez pas les fonds nécessaires pour cette offre...\n";
+                }
             }
             else {
-                  std::cout << "Veuillez entrer une réponse valide.\n";
+                std::cout << "L'offre doit-être supérieure à l'enchère en cours...\n";
             }
+        }
+        else if (answer == -1) {
+            std::cout << "Fin de la vente aux enchères.\n";
+        }
+        else {
+            std::cout << "Veuillez entrer une réponse valide.\n";
+        }
 	} 
-	while (answer != "N");
-
-      if (current_buyer != -1) {
-            std::cout << players[current_buyer] << " remporte l'enchère !\n";
-            _owner_id = current_buyer;
-            players[current_buyer].pay(current_price);
-            players[current_buyer].addStation();
-      }
+	while (answer != -1);
+    if (current_buyer != -1) {
+        std::cout << players[current_buyer] << " remporte l'enchère !\n";
+        _owner_id = current_buyer;
+        players[current_buyer].pay(current_price);
+        players[current_buyer].addStation();
+    }
+    else {
+        std::cout << "Il semble que personne n'en veuille...\n";
+    }
 }
