@@ -1,9 +1,6 @@
 #include "CGame.hpp"
 
-CGame::CGame(std::string path)
-    : _board(parseFile(path)),
-      _players(playerInitializer()),
-      _game_manager(_players, _board, _prison_position) {
+CGame::CGame(std::string path): _board(parseFile(path)), _players(playerInitializer()), _game_manager(_players, _board, _prison_position) {
     if (_state != error) {
         _state = running;
         putPlayersOnStart();
@@ -235,4 +232,12 @@ void CGame::printWinnerCongrats() {
     if (_state == finished) {
         std::cout << "Félicitations " << _game_manager.returnWinner() << " ! Vous avez gagné le monopoly !\n";
     }
+}
+
+void CGame::launch() {
+    while (shouldBeRunning()) {
+        run();
+    }
+
+    printWinnerCongrats();
 }

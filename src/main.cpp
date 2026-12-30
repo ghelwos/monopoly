@@ -1,7 +1,6 @@
 #include "CGame.hpp"
 #include <string>
 #include <iostream>
-#define BASE_MONEY 1500
 
 #ifdef _WIN32
 #include <windows.h>
@@ -19,14 +18,9 @@ int main(int argc, char *argv[])
     SetConsoleOutputCP(CP_UTF8);
     #endif
 
-    // Reading configuration file
     std::string path = argv[1];
 
     CGame instance(path);
 
-    while (instance.shouldBeRunning()) {
-        instance.run();
-    }
-
-    instance.printWinnerCongrats();
+    instance.launch();
 }

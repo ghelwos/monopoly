@@ -40,10 +40,11 @@ private:
     std::array<int, 2> _current_dice;
     void updateGameState();
     void updatePlayerTurn();
-
-public:
-    CGame(std::string path);
     bool shouldBeRunning();
     void run();
     void printWinnerCongrats();
+
+public:
+    CGame(std::string path);
+    void launch();
 };

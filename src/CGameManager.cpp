@@ -382,14 +382,11 @@ void CGameManager::movePlayerToRandomAvenue(int player_id) {
 }
 
 void CGameManager::movePlayerBackwards(int player_id, int tiles) {
-    int destination = _player_positions[player_id] - tiles;
-
+    int destination = (_player_positions[player_id] - tiles) % _board_size;
     if (destination < 0) {
-        _player_positions[player_id] = 0;
-        playTurn(player_id);
+        destination += _board_size;
     }
-
-    _player_positions[player_id] = _board_size - 1 + destination;
+    _player_positions[player_id] = destination;
 
     EPlayResult additional_instruction = playTurn(player_id);
     if (additional_instruction == launch_auction){
