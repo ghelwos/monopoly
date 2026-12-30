@@ -144,6 +144,9 @@ void CAvenue::auction(std::vector<CPlayer>& players) {
 	std::cout << "Est-ce qu'un joueur veut (sur)enchérir ? Entrez l'identifiant, -1 si personne.\n";
 	do {
             std::cout << "Prix actuel de l'enchère : " << current_price << " euros.\n";
+            for (int i = 0 ; i < static_cast<int>(players.size()) ; i++) {
+                  std::cout << i + 1 << " :  " << players[i] << ".\n"; 
+            }
             std::cin >> answer;
 		if (answer >= 0 && answer < static_cast<int>(players.size())) {
                   std::cout << players[answer] << ", combien est-ce que vous enchérissez ?\n";

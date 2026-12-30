@@ -159,7 +159,8 @@ int main(int argc, char *argv[])
             game_manager.movePlayerToPrison(player_turn);
             game_manager.updateSpritePlayer(player_turn, arriving);
             game_manager.playerSpendTurnInPrison(player_turn);
-            std::this_thread::sleep_for(std::chrono::milliseconds(2000));
+            std::cout << "Appuyez sur n'importe quelle touche pour continuer...\n";
+            std::cin;
         }
         else {
             std::cout << "\x1B[2J\x1B[H" << std::flush;
@@ -190,7 +191,8 @@ int main(int argc, char *argv[])
             }
 
             game_manager.printPlayerMoney(player_turn);
-            std::this_thread::sleep_for(std::chrono::milliseconds(2000));
+            std::cout << "Appuyez sur n'importe quelle touche pour continuer...\n";
+            std::cin;
         }
 
         // Handling bankruptcy for all players.
