@@ -4,7 +4,7 @@
 #include <memory>
 #include <vector>
 #define CHANCE_CARDS 13
-#define COMMUNITY_CARDS 15
+#define COMMUNITY_CARDS 13
 
 enum EPlayerStatus {remaining, eliminated};
 
@@ -45,4 +45,5 @@ public:
     void printPlayerMortgages(int player_id);
     void chanceCardForPlayer(int player_id);
     void communityChestForPlayer(int player_id);
+    CPlayer returnWinner();
 };

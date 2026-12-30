@@ -1,6 +1,7 @@
 #include "CGameManager.hpp"
 #include <iostream>
 #include <map>
+#include <stdexcept>
 #define TILE_SPRITE_SIZE 5
 
 CGameManager::CGameManager(const std::vector<CPlayer>& players, const std::vector<std::shared_ptr<CTile>>& board, int prison_position) {  
@@ -501,4 +502,16 @@ void CGameManager::communityChestForPlayer(int player_id) {
             break;
         }
     }
+}
+
+CPlayer CGameManager::returnWinner() {
+    if (howManyRemain() != 1) {
+        throw std::logic_error("Il ne devrait rester qu'un seul joueur.");
+    }
+    for (int i = 0 ; i < static_cast<int>(_players.size()) ; i++)  {
+        if (_remainingPlayers[i] == remaining) {
+            return _players[i];
+        }
+    }
+    throw std::logic_error("Aucun joueur restant.");
 }
