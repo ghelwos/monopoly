@@ -171,7 +171,7 @@ void CGameManager::updateMonopolies() {
 void CGameManager::listPosessions(int player_id) {
     for (int i = 0 ; i < _board_size ; i++) {
         if (_board[i]->isOwner(player_id)) {
-            std::cout << i << " ";
+            std::cout << i << " : ";
             _board[i]->printInfos();
         }
     }
@@ -223,15 +223,15 @@ bool CGameManager::hasPlayerMortgages(int player_id) {
 
 void CGameManager::handleMortgages(int player_id) {
     if (hasPlayerMortgages(player_id)) {
-        std::string answer;
+        int answer;
         do {
             std::cout << "Vous avez une ou plusieurs propriétés hypothéquée(s) !\n";
             printPlayerMortgages(player_id);
-            std::cout << "Veuillez entrer la position à racheter ou Q si vous ne voulez en racheter aucune.\n";
+            std::cout << "Veuillez entrer la position à racheter ou -1 si vous ne voulez en racheter aucune.\n";
             std::cin >> answer;
-            if (std::stoi(answer) >= 0 && std::stoi(answer) < _board_size) {
-                if (_board[std::stoi(answer)]->isOwner(player_id)) {
-                    bool has_bought_back = _board[std::stoi(answer)]->buyBack(_players[player_id]);
+            if (answer >= 0 && answer < _board_size) {
+                if (_board[answer]->isOwner(player_id)) {
+                    bool has_bought_back = _board[answer]->buyBack(_players[player_id]);
                     if (has_bought_back) {
                         std::cout << "Propriété rachetée !\n";
                     }
@@ -247,16 +247,18 @@ void CGameManager::handleMortgages(int player_id) {
                 std::cout << "Veuillez entrer une réponse valide.\n";
             }
         }
-        while (answer != "Q" && hasPlayerMortgages(player_id));
+        while (answer != -1 && hasPlayerMortgages(player_id));
     }
 }
 
 void CGameManager::payForMaintenance(int player_id, int house_fee, int hotel_fee) {
     int total = 0;
+    std::array<int, 3> white_array = {255, 255, 255};
 
     for (const auto& tile : _board) {
         if (tile->isOwner(player_id)) {
-            total += tile->maintenanceCost(house_fee, hotel_fee);
+            if (tile->return_rgb() != white_array)
+                total += tile->maintenanceCost(house_fee, hotel_fee);
         }
     }
 
@@ -278,29 +280,40 @@ void CGameManager::chanceCardForPlayer(int player_id) {
     switch(chance_card_draw) {
         case 0: {
             std::cout << "Avancez jusqu'à la case départ. Touchez un salaire\n";
+            updateSpritePlayer(player_id, leaving);
             _player_positions[player_id] = 0;
+            updateSpritePlayer(player_id, arriving);
             playTurn(player_id);
+
             break;
         }
         case 1: {
             std::cout << "Rendez-vous vers une rue aléatoire !\n";
+            updateSpritePlayer(player_id, leaving);
             movePlayerToRandomAvenue(player_id);
+            updateSpritePlayer(player_id, arriving);
             break;
         }
         case 2: {
             std::cout << "Vous avancez vers une case aléatoire...\n";
             _players[player_id].rollDices();
+            updateSpritePlayer(player_id, leaving);
             movePlayerForward(player_id);
+            updateSpritePlayer(player_id, arriving);
             break;
         }
         case 3: {
             std::cout << "Reculez de trois cases.\n";
+            updateSpritePlayer(player_id, leaving);
             movePlayerBackwards(player_id, 3);
+            updateSpritePlayer(player_id, arriving);
             break;
         }
         case 4: {
             std::cout << "Allez en prison. Rendez-vous directement à la prison. Ne passez pas par la case départ, ne gagnez aucun salaire.\n";
+            updateSpritePlayer(player_id, leaving);
             movePlayerToPrison(player_id);
+            updateSpritePlayer(player_id, arriving);
             startPrisonTimerPlayer(player_id);
             break;
         }
@@ -414,7 +427,9 @@ void CGameManager::communityChestForPlayer(int player_id) {
         }
         case 1: {
             std::cout << "Retournez à la première case.\n";
+            updateSpritePlayer(player_id, leaving);
             _player_positions[player_id] = 1;
+            updateSpritePlayer(player_id, arriving);
             EPlayResult additional_instruction = playTurn(player_id);
             if (additional_instruction == launch_auction){
                 auctionTilePlayer(player_id);
@@ -430,7 +445,9 @@ void CGameManager::communityChestForPlayer(int player_id) {
         }
         case 2: {
             std::cout << "Aller en prison. Rendez-vous directement à la prison. Ne passez pas par la case départ, ne gagnez aucun salaire.\n";
+            updateSpritePlayer(player_id, leaving);
             movePlayerToPrison(player_id);
+            updateSpritePlayer(player_id, arriving);
             startPrisonTimerPlayer(player_id);
             break;
         }

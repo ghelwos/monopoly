@@ -72,6 +72,7 @@ void CCompany::auction(std::vector<CPlayer>& players) {
         std::cout << "Prix actuel de l'enchère : " << current_price << " euros.\n";
         std::cin >> answer;
         if (answer >= 0 && answer < static_cast<int>(players.size())) {
+            answer--;
             std::cout << players[answer] << ", combien est-ce que vous enchérissez ?\n";
             int offer;
             std::cin >> offer;
